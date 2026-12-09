@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<Maple html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Maple Topic Bank — discover expert-curated topics for Canadian students, speeches and exam preparation.">
-  <title>Maple | Topic Bank</title>
+  <meta name="description" content="Maple — discover topics, smart flashcards, study planning and practice questions for Canadian students.">
+  <title>Maple | Topic Bank & Finals Preparation</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -34,6 +34,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
+
+    #flashcard:focus-visible, #practiceOptions button:focus-visible, #plannerTasks input:focus-visible { outline: 2px solid #D94A45; outline-offset: 3px; }
+    #practiceOptions button:disabled { cursor: default; }
     body {
       font-family: 'DM Sans', sans-serif;
       background: #F8F7F3;
@@ -401,6 +404,78 @@
 
       </div>
 
+    </section>
+
+    <!-- FINALS PREPARATION TOOLS -->
+    <section id="finalsTools" class="bg-white border-y border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="max-w-3xl mb-9">
+          <p class="text-xs font-bold tracking-widest text-maple-red mb-3" id="finalsEyebrow">FINALS PREPARATION</p>
+          <h2 class="serif text-3xl sm:text-4xl font-semibold mb-3" id="finalsTitle">Study smarter. Feel ready.</h2>
+          <p class="text-gray-500 leading-relaxed" id="finalsSubtitle">Build a study routine, review key ideas and test what you know — all in one place.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <!-- SMART FLASHCARDS -->
+          <article class="rounded-3xl border border-gray-200 bg-maple-cream p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div><p class="text-xs font-bold tracking-widest text-maple-red mb-1" id="flashEyebrow">01 / REMEMBER</p><h3 class="text-xl font-bold" id="flashTitle">Smart Flashcards</h3></div>
+              <span class="text-2xl" aria-hidden="true">▤</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-4" id="flashSubtitle">Use active recall. Tap a card to reveal its answer.</p>
+            <div class="flex items-center justify-between text-xs text-gray-500 mb-2"><span id="flashCounter">Card 1 of 12</span><span id="flashProgressText">0 known</span></div>
+            <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mb-4"><div id="flashProgress" class="h-full bg-maple-red rounded-full" style="width:0%"></div></div>
+            <button type="button" id="flashcard" class="w-full min-h-44 rounded-2xl bg-white border border-gray-200 p-5 text-left shadow-sm hover:shadow-md transition flex flex-col justify-between" aria-label="Reveal flashcard answer">
+              <span class="text-xs font-bold tracking-widest text-gray-400" id="flashSideLabel">QUESTION</span>
+              <span class="text-lg font-semibold leading-snug" id="flashFront">What is active recall?</span>
+              <span class="text-xs text-gray-400" id="flashTapHint">Tap to reveal answer ↗</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2 mt-3">
+              <button type="button" id="flashAgain" class="rounded-xl border border-gray-200 bg-white py-3 text-sm font-semibold hover:border-maple-red" >↻ <span id="flashAgainLabel">Review again</span></button>
+              <button type="button" id="flashKnow" class="rounded-xl bg-maple-dark text-white py-3 text-sm font-semibold hover:bg-slate-700">✓ <span id="flashKnowLabel">I know this</span></button>
+            </div>
+            <div class="flex justify-between items-center mt-4"><button type="button" id="flashPrev" class="text-sm font-semibold text-gray-500 hover:text-maple-dark">← <span id="flashPrevLabel">Previous</span></button><button type="button" id="flashNext" class="text-sm font-semibold text-maple-dark hover:text-maple-red"><span id="flashNextLabel">Next</span> →</button></div>
+          </article>
+
+          <!-- FINALS STUDY PLANNER -->
+          <article class="rounded-3xl border border-gray-200 bg-maple-cream p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div><p class="text-xs font-bold tracking-widest text-maple-red mb-1" id="plannerEyebrow">02 / ORGANIZE</p><h3 class="text-xl font-bold" id="plannerTitle">Finals Study Planner</h3></div>
+              <span class="text-2xl" aria-hidden="true">▦</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-4" id="plannerSubtitle">Create a realistic revision plan around your exam date.</p>
+            <form id="plannerForm" class="space-y-3">
+              <div><label for="examDate" class="block text-xs font-bold text-gray-500 mb-1" id="examDateLabel">EXAM DATE</label><input id="examDate" type="date" required class="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm"></div>
+              <div><label for="examSubjects" class="block text-xs font-bold text-gray-500 mb-1" id="subjectsLabel">SUBJECTS</label><input id="examSubjects" type="text" required placeholder="e.g. Biology, English, History" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm"></div>
+              <div><label for="studyHours" class="block text-xs font-bold text-gray-500 mb-1" id="hoursLabel">STUDY HOURS PER DAY</label><div class="flex items-center gap-3"><input id="studyHours" type="range" min="1" max="6" value="2" class="w-full accent-red-600"><strong id="hoursValue" class="text-sm tabular-nums">2 h</strong></div></div>
+              <button type="submit" id="createPlanButton" class="w-full rounded-xl bg-maple-dark text-white py-3 text-sm font-semibold hover:bg-slate-700">Create my study plan</button>
+            </form>
+            <div id="plannerOutput" class="hidden mt-5 border-t border-gray-200 pt-4">
+              <div class="flex items-center justify-between gap-2 mb-2"><h4 class="font-bold text-sm" id="planHeading">Your revision plan</h4><button type="button" id="clearPlanButton" class="text-xs text-gray-400 underline" >Clear</button></div>
+              <p id="planSummary" class="text-xs text-gray-500 mb-3"></p>
+              <div id="planTasks" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+            </div>
+            <p id="plannerFootnote" class="text-xs text-gray-400 mt-4">Your plan is saved on this device.</p>
+          </article>
+
+          <!-- PRACTICE QUESTIONS -->
+          <article class="rounded-3xl border border-gray-200 bg-maple-cream p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <div><p class="text-xs font-bold tracking-widest text-maple-red mb-1" id="practiceEyebrow">03 / TEST</p><h3 class="text-xl font-bold" id="practiceTitle">Practice Questions</h3></div>
+              <span class="text-2xl" aria-hidden="true">✎</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-4" id="practiceSubtitle">Choose a subject and practise at your selected education level.</p>
+            <div class="mb-3"><label for="practiceSubject" id="practiceSubjectLabel" class="block text-xs font-bold text-gray-500 mb-1">SUBJECT</label><select id="practiceSubject" class="w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm"><option value="all">All subjects</option><option value="biology">Biology</option><option value="history">Canadian History</option><option value="math">Mathematics</option><option value="english">English</option><option value="chemistry">Chemistry</option></select></div>
+            <div class="flex items-center justify-between text-xs text-gray-500 mb-2"><span id="practiceCounter">Question 1 of 5</span><span id="practiceScore">Score: 0</span></div>
+            <div class="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden mb-4"><div id="practiceProgress" class="h-full bg-maple-red rounded-full" style="width:0%"></div></div>
+            <div class="rounded-2xl bg-white border border-gray-200 p-4 min-h-28"><p class="text-xs font-bold tracking-widest text-gray-400 mb-2" id="practiceSubjectBadge">BIOLOGY</p><h4 id="practiceQuestion" class="font-semibold leading-snug">Select a subject and start practising.</h4></div>
+            <div id="practiceOptions" class="grid grid-cols-1 gap-2 mt-3"></div>
+            <div id="practiceFeedback" class="hidden rounded-xl p-3 mt-3 text-sm" aria-live="polite"></div>
+            <button type="button" id="practiceNext" class="w-full rounded-xl bg-maple-dark text-white py-3 text-sm font-semibold mt-3 hover:bg-slate-700">Start practice</button>
+            <p id="practiceLevelNote" class="text-xs text-gray-400 mt-3"></p>
+          </article>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -1434,7 +1509,9 @@ const detailBank = {
       if (!["high", "college", "university"].includes(level)) return;
       currentLevel = level;
       try { localStorage.setItem("mapleEducationLevel", level); } catch (error) {}
+      practiceStarted = false; practiceSet = [];
       renderTopics();
+      renderToolLabels();
       if (currentTopicId !== null) openTopic(currentTopicId);
     }
 
@@ -1594,6 +1671,7 @@ const detailBank = {
       updateFilterLabels();
 
       renderTopics();
+      renderToolLabels();
 if (currentTopicId !== null) {
   openTopic(currentTopicId);
 }
@@ -1906,6 +1984,189 @@ document.addEventListener("keydown", function(event) {
 
 });
 
+
+    // ======================================
+    // FINALS PREPARATION TOOLS
+    // ======================================
+    const toolText = {
+      en: {
+        finalsEyebrow:"FINALS PREPARATION", finalsTitle:"Study smarter. Feel ready.", finalsSubtitle:"Build a study routine, review key ideas and test what you know — all in one place.",
+        flashEyebrow:"01 / REMEMBER", flashTitle:"Smart Flashcards", flashSubtitle:"Use active recall. Tap a card to reveal its answer.", question:"QUESTION", answer:"ANSWER", tap:"Tap to reveal answer ↗", reviewAgain:"Review again", know:"I know this", previous:"Previous", next:"Next", known:"known", card:"Card", of:"of",
+        plannerEyebrow:"02 / ORGANIZE", plannerTitle:"Finals Study Planner", plannerSubtitle:"Create a realistic revision plan around your exam date.", examDate:"EXAM DATE", subjects:"SUBJECTS", subjectsPlaceholder:"e.g. Biology, English, History", hours:"STUDY HOURS PER DAY", createPlan:"Create my study plan", planHeading:"Your revision plan", clear:"Clear", saved:"Your plan is saved on this device.", daysLeft:"days until your exam", today:"Today", done:"completed", noDays:"Choose an exam date in the future.",
+        practiceEyebrow:"03 / TEST", practiceTitle:"Practice Questions", practiceSubtitle:"Choose a subject and practise at your selected education level.", subject:"SUBJECT", allSubjects:"All subjects", biology:"Biology", history:"Canadian History", math:"Mathematics", english:"English", chemistry:"Chemistry", start:"Start practice", submitNext:"Next question", finish:"See results", restart:"Try again", questionLabel:"Question", score:"Score", correct:"Correct — well done!", incorrect:"Not quite. Review the explanation below.", result:"Practice complete", levelNote:"Questions adapt to your selected education level.", choose:"Choose an answer to continue.",
+        planStages:["Review the syllabus and list the topics you need to cover.","Study the first group of topics and make concise notes.","Study the next group; use flashcards for active recall.","Practise questions and revisit the topics you find difficult.","Complete a timed practice session and review your mistakes.","Do a light final review, prepare materials and get enough rest."],
+        taskLabel:"Study", noSubjects:"Add at least one subject to create your plan."
+      },
+      fr: {
+        finalsEyebrow:"PRÉPARATION AUX EXAMENS", finalsTitle:"Étudiez mieux. Soyez prêt.", finalsSubtitle:"Organisez vos révisions, mémorisez les notions clés et testez vos connaissances au même endroit.",
+        flashEyebrow:"01 / MÉMORISER", flashTitle:"Cartes mémoire intelligentes", flashSubtitle:"Utilisez le rappel actif. Touchez une carte pour voir la réponse.", question:"QUESTION", answer:"RÉPONSE", tap:"Touchez pour révéler la réponse ↗", reviewAgain:"À revoir", know:"Je connais", previous:"Précédente", next:"Suivante", known:"connues", card:"Carte", of:"sur",
+        plannerEyebrow:"02 / ORGANISER", plannerTitle:"Planificateur de révisions", plannerSubtitle:"Créez un programme réaliste selon la date de votre examen.", examDate:"DATE DE L’EXAMEN", subjects:"MATIÈRES", subjectsPlaceholder:"Ex. biologie, anglais, histoire", hours:"HEURES D’ÉTUDE PAR JOUR", createPlan:"Créer mon programme", planHeading:"Votre programme de révision", clear:"Effacer", saved:"Votre programme est enregistré sur cet appareil.", daysLeft:"jours avant l’examen", today:"Aujourd’hui", done:"terminées", noDays:"Choisissez une date d’examen future.",
+        practiceEyebrow:"03 / S’ENTRAÎNER", practiceTitle:"Questions d’entraînement", practiceSubtitle:"Choisissez une matière et entraînez-vous selon votre niveau d’études.", subject:"MATIÈRE", allSubjects:"Toutes les matières", biology:"Biologie", history:"Histoire du Canada", math:"Mathématiques", english:"Anglais", chemistry:"Chimie", start:"Commencer", submitNext:"Question suivante", finish:"Voir les résultats", restart:"Recommencer", questionLabel:"Question", score:"Score", correct:"Bonne réponse — bravo !", incorrect:"Pas tout à fait. Consultez l’explication ci-dessous.", result:"Entraînement terminé", levelNote:"Les questions s’adaptent à votre niveau d’études.", choose:"Choisissez une réponse pour continuer.",
+        planStages:["Consultez le programme et listez les notions à réviser.","Étudiez le premier groupe de notions et prenez des notes concises.","Étudiez le groupe suivant et utilisez les cartes mémoire.","Répondez aux questions et revoyez les notions difficiles.","Faites un examen blanc chronométré et analysez vos erreurs.","Faites une révision légère, préparez vos affaires et reposez-vous."],
+        taskLabel:"Réviser", noSubjects:"Ajoutez au moins une matière pour créer votre programme."
+      }
+    };
+
+    const flashcards = [
+      {front:{en:"What is active recall?",fr:"Qu’est-ce que le rappel actif ?"},back:{en:"Retrieving information from memory without looking at the answer.",fr:"Retrouver une information de mémoire sans regarder la réponse."}},
+      {front:{en:"What is spaced repetition?",fr:"Qu’est-ce que la répétition espacée ?"},back:{en:"Reviewing information at increasing intervals to strengthen long-term memory.",fr:"Réviser à des intervalles croissants pour renforcer la mémoire à long terme."}},
+      {front:{en:"What makes a strong thesis statement?",fr:"Qu’est-ce qu’une bonne thèse ?"},back:{en:"A focused, arguable claim that guides the structure of an essay.",fr:"Une affirmation précise et défendable qui guide la structure d’un texte."}},
+      {front:{en:"What is a primary source?",fr:"Qu’est-ce qu’une source primaire ?"},back:{en:"First-hand evidence created during or close to the event studied.",fr:"Une preuve directe créée pendant l’événement ou peu après celui-ci."}},
+      {front:{en:"What is a control variable?",fr:"Qu’est-ce qu’une variable contrôlée ?"},back:{en:"A factor kept constant so its influence does not distort an experiment.",fr:"Un facteur maintenu constant pour ne pas fausser une expérience."}},
+      {front:{en:"What is opportunity cost?",fr:"Qu’est-ce que le coût d’opportunité ?"},back:{en:"The value of the best alternative given up when making a choice.",fr:"La valeur de la meilleure option abandonnée lors d’un choix."}},
+      {front:{en:"What does a thesis paragraph need?",fr:"Que doit contenir un paragraphe argumentatif ?"},back:{en:"A clear claim, relevant evidence and reasoning that links them.",fr:"Une idée claire, des preuves pertinentes et un raisonnement qui les relie."}},
+      {front:{en:"What is a correlation?",fr:"Qu’est-ce qu’une corrélation ?"},back:{en:"A statistical association; it does not by itself prove causation.",fr:"Une association statistique qui ne prouve pas, à elle seule, une causalité."}},
+      {front:{en:"What is a counterargument?",fr:"Qu’est-ce qu’un contre-argument ?"},back:{en:"A reasoned opposing view that you address in your argument.",fr:"Un point de vue opposé et raisonné auquel vous répondez."}},
+      {front:{en:"What is a chemical element?",fr:"Qu’est-ce qu’un élément chimique ?"},back:{en:"A pure substance made of atoms with the same number of protons.",fr:"Une substance pure composée d’atomes ayant le même nombre de protons."}},
+      {front:{en:"What is a reliable source?",fr:"Qu’est-ce qu’une source fiable ?"},back:{en:"A source with relevant expertise, transparent evidence and verifiable claims.",fr:"Une source dont l’expertise est pertinente et les preuves vérifiables."}},
+      {front:{en:"What is metacognition?",fr:"Qu’est-ce que la métacognition ?"},back:{en:"Thinking about and monitoring your own learning and understanding.",fr:"Réfléchir à son propre apprentissage et surveiller sa compréhension."}}
+    ];
+
+    const practiceBank = [
+      {subject:"biology",level:"high",q:{en:"Which cell structure contains most of a eukaryotic cell’s DNA?",fr:"Quelle structure contient la majeure partie de l’ADN d’une cellule eucaryote ?"},o:{en:["Nucleus","Ribosome","Cell membrane","Cytoplasm"],fr:["Noyau","Ribosome","Membrane cellulaire","Cytoplasme"]},a:0,why:{en:"The nucleus stores most of the cell’s genetic material.",fr:"Le noyau contient la majeure partie du matériel génétique de la cellule."}},
+      {subject:"biology",level:"college",q:{en:"Why does increasing surface-area-to-volume ratio help a small cell?",fr:"Pourquoi un rapport surface-volume élevé aide-t-il une petite cellule ?"},o:{en:["It speeds exchange across the membrane","It stops all diffusion","It removes the need for energy","It prevents osmosis"],fr:["Il accélère les échanges à travers la membrane","Il arrête toute diffusion","Il élimine le besoin d’énergie","Il empêche l’osmose"]},a:0,why:{en:"A larger relative surface area supports faster exchange of materials.",fr:"Une surface relative plus grande facilite les échanges de matière."}},
+      {subject:"biology",level:"university",q:{en:"An enzyme’s activity falls sharply after exposure to extreme heat. What is the most likely explanation?",fr:"L’activité d’une enzyme diminue fortement après une exposition à une chaleur extrême. Quelle est l’explication la plus probable ?"},o:{en:["Its active site changed shape","Its amino acids became carbohydrates","The reaction gained unlimited substrate","The enzyme became a lipid"],fr:["Son site actif a changé de forme","Ses acides aminés sont devenus des glucides","La réaction a obtenu un substrat illimité","L’enzyme est devenue un lipide"]},a:0,why:{en:"High heat can disrupt the protein’s structure and alter its active site.",fr:"Une chaleur élevée peut perturber la structure de la protéine et modifier son site actif."}},
+      {subject:"history",level:"high",q:{en:"Which document patriated Canada's Constitution in 1982?",fr:"Quel document a rapatrié la Constitution du Canada en 1982 ?"},o:{en:["Constitution Act, 1982","Quebec Act, 1774","Statute of Westminster, 1931","British North America Act, 1867"],fr:["Loi constitutionnelle de 1982","Acte de Québec de 1774","Statut de Westminster de 1931","Acte de l’Amérique du Nord britannique de 1867"]},a:0,why:{en:"The Constitution Act, 1982 patriated the Constitution and included the Charter.",fr:"La Loi constitutionnelle de 1982 a rapatrié la Constitution et inclus la Charte."}},
+      {subject:"history",level:"college",q:{en:"Why is the 1960s Quiet Revolution significant in Quebec history?",fr:"Pourquoi la Révolution tranquille des années 1960 est-elle importante dans l’histoire du Québec ?"},o:{en:["It accelerated state-led modernization and secularization","It created Confederation","It ended French-language education","It established the fur trade"],fr:["Elle a accéléré la modernisation étatique et la sécularisation","Elle a créé la Confédération","Elle a mis fin à l’enseignement en français","Elle a établi le commerce des fourrures"]},a:0,why:{en:"The period brought major reforms to education, health care and the role of the state.",fr:"Cette période a entraîné d’importantes réformes de l’éducation, de la santé et du rôle de l’État."}},
+      {subject:"history",level:"university",q:{en:"When evaluating a historical oral testimony, which approach is strongest?",fr:"Pour évaluer un témoignage oral historique, quelle approche est la plus solide ?"},o:{en:["Contextualize it and corroborate it with other evidence","Treat memory as perfectly exact","Ignore the speaker’s historical context","Use it as the only evidence"],fr:["Le contextualiser et le corroborer avec d’autres preuves","Considérer la mémoire comme parfaitement exacte","Ignorer le contexte historique du témoin","L’utiliser comme seule preuve"]},a:0,why:{en:"Context and corroboration help assess perspective, memory and reliability.",fr:"Le contexte et la corroboration aident à évaluer la perspective, la mémoire et la fiabilité."}},
+      {subject:"math",level:"high",q:{en:"Solve: 3x + 5 = 20.",fr:"Résolvez : 3x + 5 = 20."},o:{en:["x = 5","x = 15","x = 25/3","x = 3"],fr:["x = 5","x = 15","x = 25/3","x = 3"]},a:0,why:{en:"Subtract 5 to get 3x = 15, then divide by 3: x = 5.",fr:"Soustrayez 5 : 3x = 15, puis divisez par 3 : x = 5."}},
+      {subject:"math",level:"college",q:{en:"A $80 item is discounted by 15%. What is its sale price before tax?",fr:"Un article de 80 $ bénéficie d’un rabais de 15 %. Quel est son prix avant taxes ?"},o:{en:["$68","$72","$65","$75"],fr:["68 $","72 $","65 $","75 $"]},a:0,why:{en:"15% of $80 is $12; $80 − $12 = $68.",fr:"15 % de 80 $ équivaut à 12 $; 80 $ − 12 $ = 68 $."}},
+      {subject:"math",level:"university",q:{en:"For f(x) = x² − 4x, what is f′(x)?",fr:"Pour f(x) = x² − 4x, quelle est la dérivée f′(x) ?"},o:{en:["2x − 4","x − 4","2x² − 4","x² − 4"],fr:["2x − 4","x − 4","2x² − 4","x² − 4"]},a:0,why:{en:"Apply the power rule: the derivative of x² is 2x and of −4x is −4.",fr:"Appliquez la règle de puissance : la dérivée de x² est 2x et celle de −4x est −4."}},
+      {subject:"english",level:"high",q:{en:"Which sentence uses the correct subject–verb agreement?",fr:"Quelle phrase respecte l’accord sujet-verbe en anglais ?"},o:{en:["She studies every evening.","She study every evening.","She studying every evening.","She are study every evening."],fr:["She studies every evening.","She study every evening.","She studying every evening.","She are study every evening."]},a:0,why:{en:"With a third-person singular subject in the present simple, the verb takes -s.",fr:"Avec un sujet à la troisième personne du singulier au présent simple, le verbe prend -s."}},
+      {subject:"english",level:"college",q:{en:"Which transition best signals a contrast between two arguments?",fr:"Quelle transition indique le mieux un contraste entre deux arguments ?"},o:{en:["Nevertheless","For example","Similarly","As a result"],fr:["Nevertheless","For example","Similarly","As a result"]},a:0,why:{en:"Nevertheless introduces a contrasting or qualifying point.",fr:"Nevertheless introduit une idée contrastante ou une réserve."}},
+      {subject:"english",level:"university",q:{en:"In academic writing, what is the main purpose of qualifying a claim?",fr:"Dans un texte universitaire, quel est le principal objectif de nuancer une affirmation ?"},o:{en:["To reflect evidence limits and avoid overgeneralization","To make every claim uncertain","To replace evidence with opinion","To lengthen the introduction"],fr:["Refléter les limites des preuves et éviter les généralisations","Rendre chaque affirmation incertaine","Remplacer les preuves par une opinion","Allonger l’introduction"]},a:0,why:{en:"Qualification makes an argument more precise and proportionate to the available evidence.",fr:"La nuance rend l’argument plus précis et proportionné aux preuves disponibles."}},
+      {subject:"chemistry",level:"high",q:{en:"What is the chemical symbol for sodium?",fr:"Quel est le symbole chimique du sodium ?"},o:{en:["Na","So","S","N"],fr:["Na","So","S","N"]},a:0,why:{en:"Sodium’s symbol is Na, from the Latin name natrium.",fr:"Le symbole du sodium est Na, issu du nom latin natrium."}},
+      {subject:"chemistry",level:"college",q:{en:"If a solution has pH 3, how does its hydrogen-ion concentration compare with pH 4?",fr:"Si une solution a un pH de 3, comment sa concentration en ions hydrogène se compare-t-elle à celle d’un pH de 4 ?"},o:{en:["It is 10 times greater","It is 2 times greater","It is 10 times smaller","It is equal"],fr:["Elle est 10 fois plus élevée","Elle est 2 fois plus élevée","Elle est 10 fois plus faible","Elle est égale"]},a:0,why:{en:"A one-unit decrease in pH corresponds to a tenfold increase in hydrogen-ion concentration.",fr:"Une baisse d’une unité de pH correspond à une concentration en ions hydrogène multipliée par dix."}},
+      {subject:"chemistry",level:"university",q:{en:"What does a catalyst change in a reaction mechanism?",fr:"Que modifie un catalyseur dans le mécanisme d’une réaction ?"},o:{en:["The activation-energy pathway","The overall reaction enthalpy","The equilibrium constant","The identity of the products"],fr:["Le parcours énergétique d’activation","L’enthalpie globale de réaction","La constante d’équilibre","L’identité des produits"]},a:0,why:{en:"A catalyst provides an alternative pathway with lower activation energy; it does not change equilibrium thermodynamics.",fr:"Un catalyseur offre une voie alternative à énergie d’activation plus faible; il ne modifie pas la thermodynamique de l’équilibre."}}
+    ];
+
+    let flashIndex = 0, flashRevealed = false, flashKnown = new Set();
+    try { flashKnown = new Set(JSON.parse(localStorage.getItem("mapleFlashKnown") || "[]")); } catch (e) {}
+    function saveFlashProgress(){try{localStorage.setItem("mapleFlashKnown",JSON.stringify([...flashKnown]));}catch(e){}}
+    let practiceSet = [], practiceIndex = 0, practicePoints = 0, practiceAnswered = false, practiceStarted = false;
+
+    function tt(key) { return toolText[currentLanguage][key]; }
+    function renderToolLabels() {
+      const ids = {finalsEyebrow:"finalsEyebrow",finalsTitle:"finalsTitle",finalsSubtitle:"finalsSubtitle",flashEyebrow:"flashEyebrow",flashTitle:"flashTitle",flashSubtitle:"flashSubtitle",plannerEyebrow:"plannerEyebrow",plannerTitle:"plannerTitle",plannerSubtitle:"plannerSubtitle",examDateLabel:"examDate",subjectsLabel:"subjects",hoursLabel:"hours",createPlanButton:"createPlan",planHeading:"planHeading",clearPlanButton:"clear",plannerFootnote:"saved",practiceEyebrow:"practiceEyebrow",practiceTitle:"practiceTitle",practiceSubtitle:"practiceSubtitle",practiceSubjectLabel:"subject",practiceLevelNote:"levelNote",flashAgainLabel:"reviewAgain",flashKnowLabel:"know",flashPrevLabel:"previous",flashNextLabel:"next"};
+      Object.entries(ids).forEach(([id,key])=>{const el=document.getElementById(id);if(el)el.textContent=tt(key);});
+      document.getElementById("examSubjects").placeholder=tt("subjectsPlaceholder");
+      const sel=document.getElementById("practiceSubject");
+      [...sel.options].forEach(o=>{const k={all:"allSubjects",biology:"biology",history:"history",math:"math",english:"english",chemistry:"chemistry"}[o.value];o.textContent=tt(k);});
+      renderFlashcard(); renderPractice(); renderSavedPlan();
+    }
+
+    function renderFlashcard() {
+      const c=flashcards[flashIndex];
+      document.getElementById("flashCounter").textContent=`${tt("card")} ${flashIndex+1} ${tt("of")} ${flashcards.length}`;
+      document.getElementById("flashProgressText").textContent=`${flashKnown.size} ${tt("known")}`;
+      document.getElementById("flashProgress").style.width=(flashKnown.size/flashcards.length*100)+"%";
+      document.getElementById("flashSideLabel").textContent=flashRevealed?tt("answer"):tt("question");
+      const levelNote = currentLevel === "high" ? "" : (currentLanguage === "en"
+        ? (currentLevel === "college" ? " Apply it to a practical example." : " Evaluate the assumptions and evidence behind this idea.")
+        : (currentLevel === "college" ? " Appliquez-la à un exemple concret." : " Évaluez les présupposés et les preuves liés à cette idée."));
+      document.getElementById("flashFront").textContent=flashRevealed?(c.back[currentLanguage]+levelNote):c.front[currentLanguage];
+      document.getElementById("flashTapHint").textContent=flashRevealed?"":tt("tap");
+      document.getElementById("flashcard").setAttribute("aria-label",flashRevealed?tt("answer"):tt("tap"));
+    }
+    document.getElementById("flashcard").addEventListener("click",()=>{flashRevealed=!flashRevealed;renderFlashcard();});
+    document.getElementById("flashAgain").addEventListener("click",()=>{flashKnown.delete(flashIndex);saveFlashProgress();flashRevealed=false;flashIndex=(flashIndex+1)%flashcards.length;renderFlashcard();});
+    document.getElementById("flashKnow").addEventListener("click",()=>{flashKnown.add(flashIndex);saveFlashProgress();flashRevealed=false;flashIndex=(flashIndex+1)%flashcards.length;renderFlashcard();});
+    document.getElementById("flashPrev").addEventListener("click",()=>{flashIndex=(flashIndex-1+flashcards.length)%flashcards.length;flashRevealed=false;renderFlashcard();});
+    document.getElementById("flashNext").addEventListener("click",()=>{flashIndex=(flashIndex+1)%flashcards.length;flashRevealed=false;renderFlashcard();});
+
+    document.getElementById("studyHours").addEventListener("input",e=>{document.getElementById("hoursValue").textContent=e.target.value+" h";});
+    const examDateInput=document.getElementById("examDate");
+    const todayISO=new Date().toISOString().slice(0,10);
+    examDateInput.min=todayISO;
+    const suggestedDate=new Date();suggestedDate.setDate(suggestedDate.getDate()+14);
+    examDateInput.value=suggestedDate.toISOString().slice(0,10);
+    function buildStudyPlan(dateValue, subjectValue, hours) {
+      const exam=new Date(dateValue+"T12:00:00"); const now=new Date(); now.setHours(0,0,0,0);
+      const days=Math.ceil((exam-now)/86400000);
+      if(!Number.isFinite(days)||days<1) return {error:tt("noDays")};
+      const subjects=subjectValue.split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+      if(!subjects.length)return {error:tt("noSubjects")};
+      const stages=toolText[currentLanguage].planStages;
+      const count=Math.min(days,14);
+      const tasks=[];
+      for(let i=0;i<count;i++){
+        const offset=count===1?0:Math.round(i*(days-1)/(count-1));
+        const d=new Date(now);d.setDate(now.getDate()+offset);
+        const stageIndex=Math.min(5,Math.floor(i*6/count));
+        const subject=subjects[i%subjects.length];
+        tasks.push({id:`${d.toISOString().slice(0,10)}-${i}`,date:d.toISOString().slice(0,10),title:`${subjects.length>1?subject+": ":""}${stages[stageIndex]}`,done:false,hours:Number(hours)});
+      }
+      return {date:dateValue,subjects,hours:Number(hours),days,tasks,updatedAt:Date.now()};
+    }
+    function renderPlan(plan) {
+      const out=document.getElementById("plannerOutput");out.classList.remove("hidden");
+      document.getElementById("planSummary").textContent=`${plan.days} ${tt("daysLeft")} · ${plan.hours} h/day · ${plan.subjects.join(", ")}`;
+      const box=document.getElementById("planTasks");box.innerHTML="";
+      plan.tasks.forEach(task=>{
+        const row=document.createElement("label");row.className="flex gap-2 items-start rounded-xl bg-white border border-gray-100 p-3 text-sm";
+        const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.className="mt-1 accent-red-600";
+        check.addEventListener("change",()=>{task.done=check.checked;savePlan(plan);renderPlan(plan);});
+        const text=document.createElement("span");text.className=task.done?"text-gray-400 line-through":"text-gray-700";
+        const date=document.createElement("span");date.className="block text-xs text-gray-400 mb-1";date.textContent=new Date(task.date+"T12:00:00").toLocaleDateString(currentLanguage==="fr"?"fr-CA":"en-CA",{weekday:"short",month:"short",day:"numeric"});
+        const title=document.createElement("span");title.textContent=task.title;text.append(date,title);row.append(check,text);box.append(row);
+      });
+      const completed=plan.tasks.filter(t=>t.done).length;
+      document.getElementById("planHeading").textContent=`${tt("planHeading")} · ${completed}/${plan.tasks.length} ${tt("done")}`;
+    }
+    function savePlan(plan){try{localStorage.setItem("mapleFinalsPlan",JSON.stringify(plan));}catch(e){}}
+    function renderSavedPlan(){try{const raw=localStorage.getItem("mapleFinalsPlan");if(raw){const plan=JSON.parse(raw);if(plan&&Array.isArray(plan.tasks))renderPlan(plan);}}catch(e){}}
+    document.getElementById("plannerForm").addEventListener("submit",e=>{
+      e.preventDefault();const plan=buildStudyPlan(document.getElementById("examDate").value,document.getElementById("examSubjects").value,document.getElementById("studyHours").value);
+      if(plan.error){document.getElementById("plannerOutput").classList.remove("hidden");document.getElementById("planSummary").textContent=plan.error;document.getElementById("planTasks").innerHTML="";return;}
+      savePlan(plan);renderPlan(plan);
+    });
+    document.getElementById("clearPlanButton").addEventListener("click",()=>{try{localStorage.removeItem("mapleFinalsPlan");}catch(e){}document.getElementById("plannerOutput").classList.add("hidden");});
+
+    function startPractice(){
+      const subject=document.getElementById("practiceSubject").value;
+      practiceSet=practiceBank.filter(q=>q.level===currentLevel&&(subject==="all"||q.subject===subject));
+      practiceIndex=0;practicePoints=0;practiceAnswered=false;practiceStarted=true;
+      renderPractice();
+    }
+    function renderPractice(){
+      const q=practiceSet[practiceIndex];
+      const opts=document.getElementById("practiceOptions");opts.innerHTML="";
+      document.getElementById("practiceFeedback").classList.add("hidden");
+      document.getElementById("practiceScore").textContent=`${tt("score")}: ${practicePoints}`;
+      document.getElementById("practiceLevelNote").textContent=tt("levelNote")+" "+levelNames[currentLevel][currentLanguage]+".";
+      if(!practiceStarted||!q){
+        document.getElementById("practiceCounter").textContent=practiceStarted?tt("result"):"";
+        document.getElementById("practiceProgress").style.width=practiceStarted?"100%":"0%";
+        document.getElementById("practiceSubjectBadge").textContent=practiceStarted?`${practicePoints}/${practiceSet.length}`:tt("subject");
+        document.getElementById("practiceQuestion").textContent=practiceStarted?`${tt("result")}: ${practicePoints} / ${practiceSet.length}`:tt("choose");
+        document.getElementById("practiceNext").textContent=practiceStarted?tt("restart"):tt("start");
+        document.getElementById("practiceOptions").innerHTML="";return;
+      }
+      document.getElementById("practiceCounter").textContent=`${tt("questionLabel")} ${practiceIndex+1} ${tt("of")} ${practiceSet.length}`;
+      document.getElementById("practiceProgress").style.width=(practiceIndex/practiceSet.length*100)+"%";
+      document.getElementById("practiceSubjectBadge").textContent=tt(q.subject);
+      document.getElementById("practiceQuestion").textContent=q.q[currentLanguage];
+      q.o[currentLanguage].forEach((label,i)=>{
+        const b=document.createElement("button");b.type="button";b.className="w-full text-left rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm hover:border-maple-red transition";b.textContent=label;b.addEventListener("click",()=>answerPractice(i));opts.append(b);
+      });
+      document.getElementById("practiceNext").textContent=tt("start");
+    }
+    function answerPractice(choice){
+      if(practiceAnswered)return;practiceAnswered=true;const q=practiceSet[practiceIndex];const good=choice===q.a;if(good)practicePoints++;
+      [...document.getElementById("practiceOptions").children].forEach((b,i)=>{b.disabled=true;if(i===q.a){b.classList.add("border-green-500","bg-green-50");}else if(i===choice){b.classList.add("border-red-400","bg-red-50");}});
+      const f=document.getElementById("practiceFeedback");f.classList.remove("hidden");f.className="rounded-xl p-3 mt-3 text-sm "+(good?"bg-green-50 text-green-800":"bg-red-50 text-red-800");f.textContent=(good?tt("correct"):tt("incorrect"))+" "+q.why[currentLanguage];
+      document.getElementById("practiceScore").textContent=`${tt("score")}: ${practicePoints}`;
+      document.getElementById("practiceNext").textContent=practiceIndex===practiceSet.length-1?tt("finish"):tt("submitNext");
+    }
+    document.getElementById("practiceNext").addEventListener("click",()=>{
+      if(!practiceStarted||!practiceSet.length||practiceIndex>=practiceSet.length){startPractice();return;}
+      if(!practiceAnswered){startPractice();return;}
+      if(practiceIndex<practiceSet.length-1){practiceIndex++;practiceAnswered=false;renderPractice();}
+      else{practiceIndex=practiceSet.length;renderPractice();document.getElementById("practiceProgress").style.width="100%";document.getElementById("practiceNext").textContent=tt("restart");}
+    });
+    document.getElementById("practiceSubject").addEventListener("change",()=>{practiceStarted=false;practiceSet=[];renderPractice();});
+
+
     // ======================================
     // RESET FILTERS
     // ======================================
@@ -1940,6 +2201,8 @@ document.addEventListener("keydown", function(event) {
     updateFilterLabels();
     updateCurriculumLabels();
     renderTopics();
+    renderToolLabels();
+    document.getElementById("practiceNext").textContent = tt("start");
 
   </script>
 
