@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maple Topic Bank — discover expert-curated topics for Canadian students, speeches and exam preparation.">
+  <title>Maple | Topic Bank</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maple: {
+              red: '#D94A45',
+              dark: '#172B35',
+              cream: '#F8F7F3',
+              muted: '#71818A',
+              green: '#526D5B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #F8F7F3;
+      color: #172B35;
+    }
+
+    .serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .topic-card {
+      transition: all 0.25s ease;
+      animation: appear 0.35s ease both;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(23,43,53,0.08);
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .filter-btn {
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: #172B35;
+      color: white;
+      border-color: #172B35;
+    }
+
+    .language-btn.active {
+      background: #D94A45;
+      color: white;
+      border-color: #D94A45;
+    }
+
+    input:focus {
+      outline: none;
+    }
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 640px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  header .max-w-7xl {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  #heroTitle {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  #heroSubtitle {
+    font-size: 15px;
+  }
+
+  #searchInput {
+    padding: 17px 18px 17px 45px;
+    font-size: 14px;
+  }
+
+  #filters {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    width: 100%;
+    scrollbar-width: none;
+  }
+
+  #filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  #topicsGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .topic-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  #topicModal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  #topicModal > div {
+    max-height: 90dvh;
+    border-radius: 24px 24px 0 0;
+    overflow-y: auto;
+    width: 100%;
+  }
+
+  #topicModal .p-7 {
+    padding: 22px;
+  }
+
+  #modalTitle {
+    font-size: 26px;
+  }
+
+  footer .max-w-7xl {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  #heroTitle {
+    font-size: 30px;
+  }
+
+  .language-btn {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+}
+
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+
+      <a href="#" class="flex items-center gap-3">
+  <svg width="42" height="42" viewBox="0 0 64 64"
+       fill="#D94A45" xmlns="http://www.w3.org/2000/svg">
+    <path d="M32 2 L39 19 L51 12 L47 28 L62 32
+      L49 42 L54 53 L36 49 L35 62 L29 62
+      L28 49 L10 53 L15 42 L2 32 L17 28
+      L13 12 L25 19 Z"/>
+  </svg>
+
+  <div class="font-bold text-xl tracking-tight">
+    Maple <span class="text-gray-300 font-normal">|</span>
+    <span class="text-base font-medium text-gray-500">Topic Bank</span>
+  </div>
+</a>
+
+      <div id="developedLabel" class="hidden sm:block text-xs tracking-wide text-gray-400">
+        DEVELOPED IN ST. PETERSBURG
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- LANGUAGE SELECTOR -->
+  <section class="bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+
+      <p class="text-sm font-medium text-gray-500" id="languageLabel">
+        Select language / Sélectionner la langue
+      </p>
+
+      <div class="flex gap-2">
+        <button onclick="setLanguage('en')" id="lang-en"
+          class="language-btn active border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+          English
+        </button>
+
+        <button onclick="setLanguage('fr')" id="lang-fr"
+          class="language-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+          Français
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CANADIAN CURRICULUM MODE -->
+  <section class="bg-maple-cream border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 py-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="max-w-xl">
+          <p class="text-xs font-bold tracking-widest text-maple-red mb-2" id="curriculumEyebrow">PERSONALIZE YOUR LEARNING</p>
+          <h2 class="text-xl font-bold mb-1" id="curriculumTitle">Canadian Curriculum Mode</h2>
+          <p class="text-sm text-gray-500" id="curriculumDescription">Choose your education level to adapt topic cards, facts, concepts and research questions.</p>
+        </div>
+        <div class="w-full md:w-80">
+          <label for="educationLevel" id="levelLabel" class="block text-xs font-bold text-gray-500 mb-2">YOUR EDUCATION LEVEL</label>
+          <select id="educationLevel" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm font-semibold text-maple-dark focus:border-maple-red">
+            <option value="high">High School · Grades 9–12</option>
+            <option value="college">College</option>
+            <option value="university">University</option>
+          </select>
+          <p id="levelHint" class="text-xs text-gray-400 mt-2">You can change this at any time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <main class="flex-grow">
+
+    <section class="max-w-7xl mx-auto px-6 pt-20 pb-14">
+
+      <div class="max-w-3xl mx-auto text-center">
+
+        <div class="inline-flex items-center gap-2 bg-red-50 text-maple-red px-4 py-2 rounded-full text-xs font-bold tracking-wider mb-7">
+          <span>✦</span>
+          <span id="eyebrow">YOUR IDEAS START HERE</span>
+        </div>
+
+        <h1 id="heroTitle"
+          class="serif text-4xl sm:text-5xl md:text-6xl leading-tight font-semibold tracking-tight mb-6">
+          Find the perfect topic for your next speech.
+        </h1>
+
+        <p id="heroSubtitle"
+          class="text-gray-500 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10">
+          Browse our expert-curated database of topics, adapted for Canadian students.
+        </p>
+
+        <!-- SEARCH -->
+        <div class="relative max-w-2xl mx-auto">
+
+          <div class="absolute inset-y-0 left-5 flex items-center text-gray-400 text-xl">
+            ⌕
+          </div>
+
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search by keyword (e.g., hockey, environment...)"
+            class="w-full bg-white border border-gray-200 shadow-sm rounded-2xl py-5 pl-14 pr-5 text-sm sm:text-base placeholder-gray-400 focus:border-maple-red transition"
+          >
+
+          <div id="searchBadge" class="absolute right-4 top-1/2 -translate-y-1/2 hidden sm:block text-xs text-gray-400 border border-gray-200 rounded-lg px-2 py-1">
+            SEARCH
+          </div>
+
+        </div>
+
+        <p id="searchHint" class="text-xs text-gray-400 mt-4">
+          Try searching for: hockey, technology, education, climate...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- TOPIC DATABASE -->
+    <section class="max-w-7xl mx-auto px-6 pb-24">
+
+      <div class="border-t border-gray-200 pt-9">
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-8">
+
+          <div>
+            <h2 id="databaseTitle" class="text-xl font-bold">
+              Explore the Topic Bank
+            </h2>
+            <p id="databaseSubtitle" class="text-sm text-gray-400 mt-1">
+              Find inspiration for your next academic project.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap" id="filters">
+
+            <button data-category="All"
+              class="filter-btn active border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              All topics
+            </button>
+
+            <button data-category="Persuasive"
+              class="filter-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              Persuasive
+            </button>
+
+            <button data-category="Informative"
+              class="filter-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              Informative
+            </button>
+
+            <button data-category="Canadian Culture"
+              class="filter-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              Canadian Culture
+            </button>
+            <button data-category="Canadian History"
+              class="filter-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              Canadian History
+            </button>
+            <button data-category="Language Learning"
+              class="filter-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              Language Learning
+            </button>
+            <button data-category="Arts & Sports"
+              class="filter-btn border border-gray-200 rounded-full px-5 py-2 text-sm font-semibold">
+              Arts &amp; Sports
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- RESULTS COUNTER -->
+        <div class="flex justify-between items-center mb-5">
+          <p id="resultsCount" class="text-xs font-semibold tracking-wider text-gray-400 uppercase">
+            12 topics available
+          </p>
+        </div>
+
+
+        <!-- CARDS -->
+        <div id="topicsGrid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState" class="hidden text-center py-20">
+
+          <div class="text-4xl mb-4">⌕</div>
+
+          <h3 id="emptyTitle" class="text-xl font-bold mb-2">
+            No topics found
+          </h3>
+
+          <p id="emptySubtitle" class="text-gray-400 text-sm">
+            Try another keyword or category.
+          </p>
+
+          <button onclick="resetFilters()"
+            id="resetButton"
+            class="mt-6 bg-maple-dark text-white px-6 py-3 rounded-xl text-sm font-semibold">
+            Reset filters
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+<!-- TOPIC DETAILS MODAL -->
+<div id="topicModal"
+     class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm
+            flex items-center justify-center p-4">
+
+  <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh]
+              overflow-y-auto shadow-2xl">
+
+    <div class="sticky top-0 bg-white border-b border-gray-100
+                px-7 py-5 flex justify-between items-center">
+
+      <span id="modalCategory"
+            class="text-xs font-bold tracking-widest text-maple-red">
+        TOPIC BANK
+      </span>
+
+      <button onclick="closeTopic()"
+              class="text-gray-400 hover:text-gray-900 text-2xl">
+        &times;
+      </button>
+    </div>
+
+    <div class="p-7 sm:p-9">
+
+      <h2 id="modalTitle"
+          class="serif text-3xl font-semibold leading-tight mb-4">
+      </h2>
+
+      <p id="modalDescription"
+         class="text-gray-500 leading-relaxed mb-8">
+      </p>
+
+      <div class="mb-8">
+        <h3 id="factsHeading"
+            class="font-bold text-lg mb-4">
+          Key Facts
+        </h3>
+        <div id="modalFacts" class="space-y-3"></div>
+      </div>
+
+      <div class="mb-8">
+        <h3 id="conceptsHeading"
+            class="font-bold text-lg mb-4">
+          Key Concepts
+        </h3>
+        <div id="modalConcepts" class="space-y-3"></div>
+      </div>
+
+      <div>
+        <h3 id="questionsHeading"
+            class="font-bold text-lg mb-4">
+          Research Questions
+        </h3>
+        <div id="modalQuestions" class="space-y-3"></div>
+      </div>
+
+      <button onclick="closeTopic()"
+              id="modalCloseButton"
+              class="mt-9 w-full bg-maple-dark text-white
+                     py-4 rounded-xl font-semibold
+                     hover:bg-slate-700 transition">
+        Back to topics
+      </button>
+
+    </div>
+  </div>
+</div>
+
+
+  <!-- FOOTER -->
+  <footer class="bg-maple-dark text-white">
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+
+        <div class="font-bold text-lg">
+          Maple <span class="text-gray-500 font-normal">| Topic Bank</span>
+        </div>
+
+        <div id="footerText" class="text-xs text-gray-400 text-center">
+          © 2026 Maple Topic Bank. EN / FR. Made in St. Petersburg.
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    // ======================================
+    // TOPIC DATABASE
+    // ======================================
+
+    const topics = [
+
+      {
+        id: 1,
+        category: "Canadian Culture",
+        en: {
+          title: "Why bilingualism is Canada's greatest strength",
+          description: "Explore how English and French shape Canadian identity, culture and national unity.",
+          keywords: "language bilingualism english french identity culture"
+        },
+        fr: {
+          title: "Pourquoi le bilinguisme est la plus grande force du Canada",
+          description: "Explorez comment l'anglais et le français façonnent l'identité, la culture et l'unité canadiennes.",
+          keywords: "langue bilinguisme anglais français identité culture"
+        }
+      },
+
+      {
+        id: 2,
+        category: "Persuasive",
+        en: {
+          title: "The impact of social media on teenagers",
+          description: "Should social media platforms be held responsible for their influence on young people?",
+          keywords: "social media teens technology internet mental health"
+        },
+        fr: {
+          title: "L'impact des réseaux sociaux sur les adolescents",
+          description: "Les plateformes de réseaux sociaux devraient-elles être responsables de leur influence sur les jeunes ?",
+          keywords: "réseaux sociaux adolescents technologie internet santé mentale"
+        }
+      },
+
+      {
+        id: 3,
+        category: "Informative",
+        en: {
+          title: "The history of hockey in Canada",
+          description: "Discover how hockey evolved into one of Canada's most recognizable cultural symbols.",
+          keywords: "hockey sport canada history culture"
+        },
+        fr: {
+          title: "L'histoire du hockey au Canada",
+          description: "Découvrez comment le hockey est devenu l'un des symboles culturels les plus connus du Canada.",
+          keywords: "hockey sport canada histoire culture"
+        }
+      },
+
+      {
+        id: 4,
+        category: "Persuasive",
+        en: {
+          title: "Should university education be free?",
+          description: "Examine the economic and social arguments for making higher education accessible to everyone.",
+          keywords: "university education tuition students economy"
+        },
+        fr: {
+          title: "L'université devrait-elle être gratuite ?",
+          description: "Examinez les arguments économiques et sociaux en faveur d'un enseignement supérieur accessible à tous.",
+          keywords: "université éducation frais étudiants économie"
+        }
+      },
+
+      {
+        id: 5,
+        category: "Informative",
+        en: {
+          title: "How artificial intelligence is changing education",
+          description: "Understand how AI tools are transforming classrooms, research and student learning.",
+          keywords: "artificial intelligence ai technology education school"
+        },
+        fr: {
+          title: "Comment l'intelligence artificielle transforme l'éducation",
+          description: "Découvrez comment les outils d'IA transforment les salles de classe, la recherche et l'apprentissage.",
+          keywords: "intelligence artificielle technologie éducation école"
+        }
+      },
+
+      {
+        id: 6,
+        category: "Canadian Culture",
+        en: {
+          title: "Indigenous cultures and their influence on modern Canada",
+          description: "Explore the traditions, contributions and ongoing influence of Indigenous communities.",
+          keywords: "indigenous first nations canada history culture traditions"
+        },
+        fr: {
+          title: "Les cultures autochtones et leur influence sur le Canada moderne",
+          description: "Explorez les traditions, les contributions et l'influence continue des communautés autochtones.",
+          keywords: "autochtones premières nations canada histoire culture traditions"
+        }
+      },
+
+      {
+        id: 7,
+        category: "Persuasive",
+        en: {
+          title: "Should governments do more to fight climate change?",
+          description: "Consider whether environmental protection should take priority over economic growth.",
+          keywords: "climate environment global warming sustainability government"
+        },
+        fr: {
+          title: "Les gouvernements devraient-ils lutter davantage contre le changement climatique ?",
+          description: "Examinez si la protection de l'environnement devrait primer sur la croissance économique.",
+          keywords: "climat environnement réchauffement durabilité gouvernement"
+        }
+      },
+
+      {
+        id: 8,
+        category: "Informative",
+        en: {
+          title: "The science behind human memory",
+          description: "Discover how the brain stores information and why we sometimes forget what we learn.",
+          keywords: "science psychology memory brain learning"
+        },
+        fr: {
+          title: "La science derrière la mémoire humaine",
+          description: "Découvrez comment le cerveau stocke les informations et pourquoi nous oublions parfois ce que nous apprenons.",
+          keywords: "science psychologie mémoire cerveau apprentissage"
+        }
+      },
+
+      {
+        id: 9,
+        category: "Persuasive",
+        en: {
+          title: "Should school uniforms be mandatory?",
+          description: "Evaluate whether uniforms improve equality, discipline and the learning environment.",
+          keywords: "school education uniforms students equality"
+        },
+        fr: {
+          title: "L'uniforme scolaire devrait-il être obligatoire ?",
+          description: "Évaluez si les uniformes favorisent l'égalité, la discipline et l'environnement scolaire.",
+          keywords: "école éducation uniforme étudiants égalité"
+        }
+      },
+
+      {
+        id: 10,
+        category: "Informative",
+        en: {
+          title: "How renewable energy can shape our future",
+          description: "Learn about solar, wind and hydroelectric power and their role in sustainable development.",
+          keywords: "renewable energy solar wind environment technology"
+        },
+        fr: {
+          title: "Comment les énergies renouvelables peuvent façonner notre avenir",
+          description: "Découvrez l'énergie solaire, éolienne et hydroélectrique et leur rôle dans le développement durable.",
+          keywords: "énergies renouvelables solaire éolien environnement technologie"
+        }
+      },
+
+      {
+        id: 11,
+        category: "Canadian Culture",
+        en: {
+          title: "Multiculturalism: What makes Canada unique?",
+          description: "Examine how immigration and cultural diversity have shaped Canadian society.",
+          keywords: "multiculturalism immigration diversity canada society"
+        },
+        fr: {
+          title: "Le multiculturalisme : qu'est-ce qui rend le Canada unique ?",
+          description: "Examinez comment l'immigration et la diversité culturelle ont façonné la société canadienne.",
+          keywords: "multiculturalisme immigration diversité canada société"
+        }
+      },
+
+      {
+        id: 12,
+        category: "Persuasive",
+        en: {
+          title: "Should students have a four-day school week?",
+          description: "Explore the potential benefits and drawbacks of shorter academic weeks.",
+          keywords: "school students education schedule productivity"
+        },
+        fr: {
+          title: "Les élèves devraient-ils avoir une semaine scolaire de quatre jours ?",
+          description: "Explorez les avantages et les inconvénients potentiels des semaines scolaires plus courtes.",
+          keywords: "école élèves éducation emploi du temps productivité"
+        }
+      },
+
+      {
+        id: 13, category: "Canadian History",
+        en: {
+          title: "The Underground Railroad and Black Canadian communities",
+          description: "Examine how people escaping slavery reached Canada and helped shape communities, institutions and the struggle for equality.",
+          keywords: "underground railroad black history slavery abolition freedom ontario nova scotia"
+        },
+        fr: {
+          title: "Le chemin de fer clandestin et les communautés noires du Canada",
+          description: "Découvrez comment des personnes fuyant l'esclavage ont rejoint le Canada et contribué aux communautés, aux institutions et à la lutte pour l'égalité.",
+          keywords: "chemin de fer clandestin histoire noire esclavage abolition liberté ontario nouvelle-écosse"
+        }
+      },
+      {
+        id: 14, category: "Canadian History",
+        en: {
+          title: "The Klondike Gold Rush and the transformation of Yukon",
+          description: "Explore how the late-19th-century gold rush reshaped migration, northern settlements, trade and the development of Yukon.",
+          keywords: "klondike gold rush yukon dawson city migration mining north"
+        },
+        fr: {
+          title: "La ruée vers l'or du Klondike et la transformation du Yukon",
+          description: "Explorez comment la ruée vers l'or de la fin du XIXe siècle a transformé les migrations, les communautés nordiques, le commerce et le Yukon.",
+          keywords: "klondike ruée vers l'or yukon dawson migration mines nord"
+        }
+      },
+      {
+        id: 15, category: "Canadian History",
+        en: {
+          title: "Quebec's Quiet Revolution and modern society",
+          description: "Investigate the rapid social, political and institutional changes that transformed Quebec during the 1960s.",
+          keywords: "quebec quiet revolution 1960s secularism society politics education"
+        },
+        fr: {
+          title: "La Révolution tranquille et la société québécoise moderne",
+          description: "Étudiez les changements sociaux, politiques et institutionnels rapides qui ont transformé le Québec durant les années 1960.",
+          keywords: "québec révolution tranquille années 1960 laïcité société politique éducation"
+        }
+      },
+      {
+        id: 16, category: "Language Learning",
+        en: {
+          title: "Understanding Canadian English expressions",
+          description: "Build language confidence by exploring everyday Canadian expressions, regional vocabulary and context-appropriate usage.",
+          keywords: "english language learning canadian expressions vocabulary idioms pronunciation"
+        },
+        fr: {
+          title: "Comprendre les expressions de l'anglais canadien",
+          description: "Développez votre aisance linguistique en découvrant les expressions courantes, le vocabulaire régional et leurs contextes d'utilisation.",
+          keywords: "anglais apprentissage expressions canadiennes vocabulaire idiomes prononciation"
+        }
+      },
+      {
+        id: 17, category: "Language Learning",
+        en: {
+          title: "French pronunciation, liaison and rhythm",
+          description: "Practise the sound patterns that make spoken French clearer, more natural and easier to understand.",
+          keywords: "french learning pronunciation liaison rhythm listening speaking"
+        },
+        fr: {
+          title: "La prononciation, la liaison et le rythme en français",
+          description: "Apprenez à reconnaître et à pratiquer les sons qui rendent le français parlé plus clair et plus naturel.",
+          keywords: "français apprentissage prononciation liaison rythme écoute expression orale"
+        }
+      },
+      {
+        id: 18, category: "Language Learning",
+        en: {
+          title: "False friends in English and French",
+          description: "Learn to recognize similar-looking words with different meanings and avoid common bilingual communication errors.",
+          keywords: "false friends faux amis english french vocabulary translation bilingual"
+        },
+        fr: {
+          title: "Les faux amis en anglais et en français",
+          description: "Apprenez à reconnaître les mots qui se ressemblent mais ont des sens différents afin d'éviter les erreurs de communication bilingue.",
+          keywords: "faux amis anglais français vocabulaire traduction bilinguisme"
+        }
+      },
+      {
+        id: 19, category: "Arts & Sports",
+        en: {
+          title: "The Group of Seven and the Canadian landscape",
+          description: "Discover how a group of Canadian painters helped shape visual ideas about wilderness, place and national identity.",
+          keywords: "group of seven art painting landscape canada tom thomson visual culture"
+        },
+        fr: {
+          title: "Le Groupe des Sept et le paysage canadien",
+          description: "Découvrez comment des peintres canadiens ont contribué à façonner la représentation visuelle des paysages et de l'identité nationale.",
+          keywords: "groupe des sept art peinture paysage canada culture visuelle"
+        }
+      },
+      {
+        id: 20, category: "Arts & Sports",
+        en: {
+          title: "Canadian cinema and stories of identity",
+          description: "Explore how Canadian filmmakers represent regional experience, language, migration and social change on screen.",
+          keywords: "canadian cinema film filmmaking identity documentary culture"
+        },
+        fr: {
+          title: "Le cinéma canadien et les récits identitaires",
+          description: "Explorez comment les cinéastes canadiens représentent les réalités régionales, les langues, les migrations et les changements sociaux.",
+          keywords: "cinéma canadien film réalisation identité documentaire culture"
+        }
+      },
+      {
+        id: 21, category: "Arts & Sports",
+        en: {
+          title: "Lacrosse: sport, heritage and community",
+          description: "Examine lacrosse's Indigenous origins, its place in Canadian sporting life and the importance of respectful recognition.",
+          keywords: "lacrosse sport indigenous origins canada heritage community"
+        },
+        fr: {
+          title: "La crosse : sport, patrimoine et communauté",
+          description: "Étudiez les origines autochtones de la crosse, sa place dans le sport canadien et l'importance de la reconnaissance respectueuse.",
+          keywords: "crosse sport origines autochtones canada patrimoine communauté"
+        }
+      }
+
+    ];
+
+const detailBank = {
+
+  1: {
+    en: {
+      facts: [
+        "Canada adopted the Official Languages Act in 1969, establishing English and French as its official languages at the federal level.",
+        "The Canadian Charter of Rights and Freedoms, adopted in 1982, protects important language rights."
+      ],
+      concepts: [
+        "Official Bilingualism — the recognition of two official languages in federal institutions.",
+        "Cultural Identity — the way language contributes to a person's sense of belonging."
+      ],
+      questions: [
+        "Does bilingualism strengthen Canada's national identity?",
+        "Should all Canadian students learn both official languages?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Le Canada a adopté la Loi sur les langues officielles en 1969, reconnaissant l'anglais et le français au niveau fédéral.",
+        "La Charte canadienne des droits et libertés, adoptée en 1982, protège des droits linguistiques importants."
+      ],
+      concepts: [
+        "Bilinguisme officiel — la reconnaissance de deux langues officielles dans les institutions fédérales.",
+        "Identité culturelle — la manière dont la langue contribue au sentiment d'appartenance."
+      ],
+      questions: [
+        "Le bilinguisme renforce-t-il l'identité nationale canadienne ?",
+        "Tous les élèves canadiens devraient-ils apprendre les deux langues officielles ?"
+      ]
+    }
+  },
+
+  2: {
+    en: {
+      facts: [
+        "Social media platforms have transformed how teenagers communicate and access information.",
+        "The concept of the attention economy helps explain how platforms compete for users' time."
+      ],
+      concepts: [
+        "Digital Footprint — the trail of information a person leaves online.",
+        "Algorithmic Recommendation — automated systems that select content for individual users."
+      ],
+      questions: [
+        "Should social media use be restricted for teenagers?",
+        "How do recommendation algorithms influence young people's opinions?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Les réseaux sociaux ont transformé la manière dont les adolescents communiquent et accèdent à l'information.",
+        "Le concept d'économie de l'attention explique comment les plateformes rivalisent pour attirer les utilisateurs."
+      ],
+      concepts: [
+        "Empreinte numérique — les traces d'informations laissées par une personne en ligne.",
+        "Recommandation algorithmique — un système automatisé qui sélectionne du contenu pour les utilisateurs."
+      ],
+      questions: [
+        "L'utilisation des réseaux sociaux devrait-elle être limitée chez les adolescents ?",
+        "Comment les algorithmes influencent-ils les opinions des jeunes ?"
+      ]
+    }
+  },
+
+  3: {
+    en: {
+      facts: [
+        "Hockey developed in Canada during the 19th century, drawing on earlier stick-and-ball games.",
+        "The National Hockey League was founded in 1917 and became a major part of professional hockey history."
+      ],
+      concepts: [
+        "National Identity — shared symbols and traditions that connect a population.",
+        "Cultural Heritage — traditions and practices passed between generations."
+      ],
+      questions: [
+        "Why has hockey become such an important symbol of Canada?",
+        "How has professional hockey influenced Canadian culture?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Le hockey s'est développé au Canada au XIXe siècle, à partir de jeux plus anciens pratiqués avec des bâtons et une balle.",
+        "La Ligue nationale de hockey a été fondée en 1917 et est devenue un élément majeur du hockey professionnel."
+      ],
+      concepts: [
+        "Identité nationale — les symboles et traditions partagés par une population.",
+        "Patrimoine culturel — les traditions transmises entre les générations."
+      ],
+      questions: [
+        "Pourquoi le hockey est-il devenu un symbole si important du Canada ?",
+        "Comment le hockey professionnel a-t-il influencé la culture canadienne ?"
+      ]
+    }
+  },
+
+  4: {
+    en: {
+      facts: [
+        "Public universities in Canada receive funding from provincial governments as well as other sources.",
+        "Tuition fees and student financial assistance vary across Canadian provinces and territories."
+      ],
+      concepts: [
+        "Accessibility of Education — the extent to which people can obtain educational opportunities.",
+        "Human Capital — the knowledge and skills people develop through education and experience."
+      ],
+      questions: [
+        "Would free university education reduce social inequality?",
+        "Who should pay for higher education: students or governments?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Les universités publiques canadiennes reçoivent des fonds des gouvernements provinciaux et d'autres sources.",
+        "Les frais de scolarité et l'aide financière varient selon les provinces et territoires."
+      ],
+      concepts: [
+        "Accessibilité de l'éducation — la possibilité pour chacun d'accéder aux études.",
+        "Capital humain — les connaissances et compétences acquises grâce à l'éducation et à l'expérience."
+      ],
+      questions: [
+        "La gratuité universitaire réduirait-elle les inégalités sociales ?",
+        "Qui devrait financer les études supérieures : les étudiants ou les gouvernements ?"
+      ]
+    }
+  },
+
+  5: {
+    en: {
+      facts: [
+        "Artificial intelligence can support personalized learning, automated feedback and research assistance.",
+        "Generative AI systems can produce text and other content based on patterns learned from training data."
+      ],
+      concepts: [
+        "Machine Learning — systems that identify patterns in data to perform tasks.",
+        "Academic Integrity — principles of honesty and transparency in educational work."
+      ],
+      questions: [
+        "Can AI improve education without replacing critical thinking?",
+        "Should students be allowed to use generative AI in assignments?"
+      ]
+    },
+    fr: {
+      facts: [
+        "L'intelligence artificielle peut faciliter l'apprentissage personnalisé, les commentaires automatisés et la recherche.",
+        "Les systèmes d'IA générative peuvent produire du texte et d'autres contenus à partir de modèles appris."
+      ],
+      concepts: [
+        "Apprentissage automatique — des systèmes qui identifient des modèles dans les données.",
+        "Intégrité académique — les principes d'honnêteté et de transparence dans le travail scolaire."
+      ],
+      questions: [
+        "L'IA peut-elle améliorer l'éducation sans remplacer la pensée critique ?",
+        "Les étudiants devraient-ils pouvoir utiliser l'IA générative dans leurs devoirs ?"
+      ]
+    }
+  },
+
+  6: {
+    en: {
+      facts: [
+        "First Nations, Inuit and Métis are the three constitutionally recognized Indigenous peoples of Canada.",
+        "The Truth and Reconciliation Commission of Canada published its final report in 2015."
+      ],
+      concepts: [
+        "Indigenous Knowledge — knowledge systems developed and maintained by Indigenous communities.",
+        "Reconciliation — the ongoing process of addressing the legacy of colonialism and building respectful relationships."
+      ],
+      questions: [
+        "How can schools better include Indigenous perspectives in education?",
+        "What role does cultural preservation play in reconciliation?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Les Premières Nations, les Inuits et les Métis sont les trois peuples autochtones reconnus par la Constitution canadienne.",
+        "La Commission de vérité et réconciliation du Canada a publié son rapport final en 2015."
+      ],
+      concepts: [
+        "Savoirs autochtones — systèmes de connaissances développés et préservés par les communautés autochtones.",
+        "Réconciliation — processus visant à reconnaître les conséquences du colonialisme et à construire des relations respectueuses."
+      ],
+      questions: [
+        "Comment les écoles peuvent-elles mieux intégrer les perspectives autochtones ?",
+        "Quel rôle la préservation culturelle joue-t-elle dans la réconciliation ?"
+      ]
+    }
+  },
+
+  7: {
+    en: {
+      facts: [
+        "The Paris Agreement was adopted in 2015 to strengthen the global response to climate change.",
+        "Canada has experienced climate-related impacts including wildfires, heat waves and changing Arctic conditions."
+      ],
+      concepts: [
+        "Carbon Footprint — the greenhouse gas emissions associated with an activity or organization.",
+        "Sustainable Development — meeting present needs without compromising future generations."
+      ],
+      questions: [
+        "Should economic growth take priority over environmental protection?",
+        "What climate policies would be most effective in Canada?"
+      ]
+    },
+    fr: {
+      facts: [
+        "L'Accord de Paris a été adopté en 2015 afin de renforcer la réponse mondiale au changement climatique.",
+        "Le Canada connaît des effets climatiques tels que les incendies de forêt, les vagues de chaleur et les changements dans l'Arctique."
+      ],
+      concepts: [
+        "Empreinte carbone — les émissions de gaz à effet de serre associées à une activité.",
+        "Développement durable — répondre aux besoins actuels sans compromettre ceux des générations futures."
+      ],
+      questions: [
+        "La croissance économique devrait-elle primer sur la protection de l'environnement ?",
+        "Quelles politiques climatiques seraient les plus efficaces au Canada ?"
+      ]
+    }
+  },
+
+  8: {
+    en: {
+      facts: [
+        "The hippocampus plays an important role in forming new memories.",
+        "Research distinguishes between short-term, working and long-term memory."
+      ],
+      concepts: [
+        "Neuroplasticity — the brain's ability to change and adapt through experience.",
+        "Memory Consolidation — the process through which newly acquired memories become more stable."
+      ],
+      questions: [
+        "Why do people remember some experiences better than others?",
+        "Can sleep and repetition improve long-term memory?"
+      ]
+    },
+    fr: {
+      facts: [
+        "L'hippocampe joue un rôle important dans la formation de nouveaux souvenirs.",
+        "La recherche distingue notamment la mémoire à court terme, la mémoire de travail et la mémoire à long terme."
+      ],
+      concepts: [
+        "Neuroplasticité — la capacité du cerveau à changer et à s'adapter grâce à l'expérience.",
+        "Consolidation de la mémoire — le processus qui stabilise les nouveaux souvenirs."
+      ],
+      questions: [
+        "Pourquoi certaines expériences sont-elles mieux mémorisées que d'autres ?",
+        "Le sommeil et la répétition peuvent-ils améliorer la mémoire à long terme ?"
+      ]
+    }
+  },
+
+  9: {
+    en: {
+      facts: [
+        "School uniform policies differ between Canadian provinces, school boards and individual schools.",
+        "Uniform debates often involve questions of equality, identity and freedom of expression."
+      ],
+      concepts: [
+        "Self-Expression — the ability to communicate personal identity through choices and appearance.",
+        "Social Equality — the principle that people should have fair opportunities and treatment."
+      ],
+      questions: [
+        "Do school uniforms reduce social pressure among students?",
+        "Should students have the freedom to choose what they wear at school?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Les politiques relatives aux uniformes varient selon les provinces, les conseils scolaires et les établissements.",
+        "Le débat sur les uniformes concerne souvent l'égalité, l'identité et la liberté d'expression."
+      ],
+      concepts: [
+        "Expression de soi — la capacité de communiquer son identité personnelle par ses choix et son apparence.",
+        "Égalité sociale — le principe selon lequel chacun devrait bénéficier de possibilités et d'un traitement équitables."
+      ],
+      questions: [
+        "Les uniformes scolaires réduisent-ils la pression sociale entre les élèves ?",
+        "Les élèves devraient-ils choisir librement leurs vêtements à l'école ?"
+      ]
+    }
+  },
+
+  10: {
+    en: {
+      facts: [
+        "Canada generates a substantial share of its electricity from renewable sources, particularly hydroelectricity.",
+        "Solar and wind power are increasingly important parts of energy transition discussions."
+      ],
+      concepts: [
+        "Energy Transition — the shift from fossil fuels toward lower-carbon energy systems.",
+        "Energy Storage — technologies that store energy for use when production is lower."
+      ],
+      questions: [
+        "Can renewable energy fully replace fossil fuels?",
+        "What renewable energy sources are most suitable for Canada?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Le Canada produit une part importante de son électricité à partir de sources renouvelables, notamment l'hydroélectricité.",
+        "L'énergie solaire et éolienne occupe une place croissante dans les débats sur la transition énergétique."
+      ],
+      concepts: [
+        "Transition énergétique — le passage des combustibles fossiles à des systèmes énergétiques moins carbonés.",
+        "Stockage de l'énergie — les technologies qui permettent de conserver l'énergie pour une utilisation ultérieure."
+      ],
+      questions: [
+        "Les énergies renouvelables peuvent-elles remplacer complètement les combustibles fossiles ?",
+        "Quelles sources d'énergie renouvelable conviennent le mieux au Canada ?"
+      ]
+    }
+  },
+
+  11: {
+    en: {
+      facts: [
+        "Canada adopted an official multiculturalism policy in 1971.",
+        "The Canadian Multiculturalism Act became law in 1988."
+      ],
+      concepts: [
+        "Multiculturalism — the recognition and support of cultural diversity within society.",
+        "Integration — the process through which individuals and communities participate in social life."
+      ],
+      questions: [
+        "Does multiculturalism make Canadian society stronger?",
+        "How can governments balance cultural diversity and social cohesion?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Le Canada a adopté une politique officielle de multiculturalisme en 1971.",
+        "La Loi sur le multiculturalisme canadien est entrée en vigueur en 1988."
+      ],
+      concepts: [
+        "Multiculturalisme — la reconnaissance et le soutien de la diversité culturelle dans une société.",
+        "Intégration — le processus par lequel les individus et les communautés participent à la vie sociale."
+      ],
+      questions: [
+        "Le multiculturalisme renforce-t-il la société canadienne ?",
+        "Comment les gouvernements peuvent-ils concilier diversité culturelle et cohésion sociale ?"
+      ]
+    }
+  },
+
+  12: {
+    en: {
+      facts: [
+        "Some schools and education systems have experimented with alternative weekly schedules.",
+        "Research into shorter school weeks considers attendance, academic outcomes and student well-being."
+      ],
+      concepts: [
+        "Work-Life Balance — the relationship between responsibilities, personal time and well-being.",
+        "Learning Outcomes — the knowledge and skills students are expected to develop."
+      ],
+      questions: [
+        "Would a four-day school week improve student performance?",
+        "Could shorter school weeks create challenges for working parents?"
+      ]
+    },
+    fr: {
+      facts: [
+        "Certains établissements scolaires ont expérimenté des horaires hebdomadaires alternatifs.",
+        "Les recherches sur les semaines scolaires plus courtes examinent l'assiduité, les résultats et le bien-être des élèves."
+      ],
+      concepts: [
+        "Équilibre entre vie professionnelle et vie personnelle — la relation entre les responsabilités, le temps libre et le bien-être.",
+        "Résultats d'apprentissage — les connaissances et compétences que les élèves doivent acquérir."
+      ],
+      questions: [
+        "Une semaine scolaire de quatre jours améliorerait-elle les résultats des élèves ?",
+        "Une semaine scolaire plus courte pourrait-elle poser des difficultés aux parents qui travaillent ?"
+      ]
+    }
+  },
+
+  13: {
+    en: {
+      facts: [
+        "The Underground Railroad was a network of routes, safe houses and people who helped enslaved African Americans escape to freedom; it was not a railway.",
+        "Black communities established churches, schools, businesses and civic organizations in places including Ontario and Nova Scotia."
+      ],
+      concepts: ["Abolitionism — organized efforts to end slavery and challenge the systems that supported it.", "Community institution — an organization created to meet shared needs and support collective life."],
+      questions: ["How did Black Canadians shape local communities after arriving through the Underground Railroad?", "How should museums and schools represent both the achievements and barriers experienced by Black communities?"]
+    },
+    fr: {
+      facts: [
+        "Le chemin de fer clandestin était un réseau de routes, de refuges et de personnes qui aidaient les personnes réduites en esclavage à fuir vers la liberté; ce n'était pas un chemin de fer.",
+        "Des communautés noires ont créé des églises, des écoles, des entreprises et des organismes civiques, notamment en Ontario et en Nouvelle-Écosse."
+      ],
+      concepts: ["Abolitionnisme — mouvements organisés visant à mettre fin à l'esclavage et à contester les systèmes qui le soutenaient.", "Institution communautaire — organisme créé pour répondre à des besoins communs et soutenir la vie collective."],
+      questions: ["Comment les Canadiens noirs ont-ils contribué aux communautés locales après leur arrivée par le chemin de fer clandestin ?", "Comment les musées et les écoles devraient-ils présenter les réalisations et les obstacles vécus par les communautés noires ?"]
+    }
+  },
+  14: {
+    en: {
+      facts: ["The Klondike Gold Rush began in 1896 after gold was discovered in the Klondike region of what is now Yukon.", "The rush brought thousands of newcomers north and accelerated the growth of Dawson City, transportation routes and commercial services."],
+      concepts: ["Boomtown — a settlement that grows rapidly because of a sudden economic opportunity.", "Resource frontier — a region where resource extraction drives migration, investment and political attention."],
+      questions: ["How did the gold rush change the economy and settlement patterns of Yukon?", "Who benefited from the gold rush, and whose experiences are less visible in popular accounts?"]
+    },
+    fr: {
+      facts: ["La ruée vers l'or du Klondike a commencé en 1896 après la découverte d'or dans la région du Klondike, dans l'actuel Yukon.", "La ruée a attiré des milliers de nouveaux arrivants vers le nord et accéléré le développement de Dawson City, des voies de transport et des services commerciaux."],
+      concepts: ["Ville-champignon — localité qui se développe rapidement grâce à une occasion économique soudaine.", "Frontière des ressources — région où l'exploitation des ressources stimule les migrations, les investissements et l'attention politique."],
+      questions: ["Comment la ruée vers l'or a-t-elle transformé l'économie et la répartition des établissements au Yukon ?", "Qui a bénéficié de la ruée vers l'or et quelles expériences sont moins visibles dans les récits populaires ?"]
+    }
+  },
+  15: {
+    en: {
+      facts: ["The Quiet Revolution refers to major changes in Quebec during the 1960s, including an expanded role for the provincial state in education, health and economic development.", "The period brought debates about secularism, language, national identity and the relationship between Quebec and the rest of Canada."],
+      concepts: ["Secularization — a shift in which public institutions and social life become less directly governed by religious authorities.", "State modernization — the expansion or restructuring of public institutions to meet changing social and economic goals."],
+      questions: ["How did the Quiet Revolution change the relationship between citizens and public institutions in Quebec?", "To what extent did the Quiet Revolution reshape Quebec's political identity and its relationship with Canada?"]
+    },
+    fr: {
+      facts: ["La Révolution tranquille désigne de grands changements survenus au Québec durant les années 1960, notamment le rôle accru de l'État québécois dans l'éducation, la santé et le développement économique.", "Cette période a suscité des débats sur la laïcité, la langue, l'identité nationale et les relations entre le Québec et le reste du Canada."],
+      concepts: ["Sécularisation — évolution par laquelle les institutions publiques et la vie sociale sont moins directement régies par les autorités religieuses.", "Modernisation de l'État — expansion ou réorganisation des institutions publiques pour répondre à l'évolution des objectifs sociaux et économiques."],
+      questions: ["Comment la Révolution tranquille a-t-elle modifié les relations entre les citoyens et les institutions publiques au Québec ?", "Dans quelle mesure la Révolution tranquille a-t-elle transformé l'identité politique du Québec et ses relations avec le Canada ?"]
+    }
+  },
+  16: {
+    en: {
+      facts: ["Canadian English includes vocabulary and expressions shaped by regional use, contact with French and Indigenous languages, and shared media.", "An expression's meaning can depend on context, tone and region; formal writing often requires a different register from conversation."],
+      concepts: ["Register — the level of formality and style chosen for a particular audience or situation.", "Context clue — information around an unfamiliar word or phrase that helps reveal its meaning."],
+      questions: ["Which Canadian English expressions are useful in everyday conversations, and when might they sound too informal?", "How do region and audience influence the vocabulary people choose?"]
+    },
+    fr: {
+      facts: ["L'anglais canadien comprend des mots et des expressions influencés par les usages régionaux, les contacts avec le français et les langues autochtones ainsi que les médias.", "Le sens d'une expression dépend parfois du contexte, du ton et de la région; l'écriture formelle exige souvent un registre différent de la conversation."],
+      concepts: ["Registre — niveau de formalité et style choisis selon le public ou la situation.", "Indice contextuel — information entourant un mot ou une expression inconnue qui aide à en comprendre le sens."],
+      questions: ["Quelles expressions de l'anglais canadien sont utiles dans les conversations quotidiennes et quand peuvent-elles sembler trop familières ?", "Comment la région et le public influencent-ils le choix du vocabulaire ?"]
+    }
+  },
+  17: {
+    en: {
+      facts: ["French liaison occurs when a normally silent final consonant is pronounced before a following vowel sound in specific grammatical contexts.", "French speech rhythm groups words into phrases, so listening for connected sound patterns can improve comprehension."],
+      concepts: ["Liaison — the pronunciation of a usually silent final consonant before a following vowel sound when French rules permit it.", "Intonation — the rise and fall of the voice that helps communicate meaning, emphasis and attitude."],
+      questions: ["How can practising liaison and intonation make spoken French easier to understand?", "Which pronunciation features should a learner prioritize to communicate clearly without aiming to erase their accent?"]
+    },
+    fr: {
+      facts: ["La liaison se produit lorsqu'une consonne finale normalement muette est prononcée devant une voyelle dans certains contextes grammaticaux.", "Le rythme du français regroupe les mots en unités de sens; repérer les sons liés peut améliorer la compréhension orale."],
+      concepts: ["Liaison — prononciation d'une consonne finale habituellement muette devant une voyelle lorsque les règles du français le permettent.", "Intonation — variation de la hauteur de la voix qui contribue à exprimer le sens, l'accentuation et l'attitude."],
+      questions: ["Comment la pratique de la liaison et de l'intonation peut-elle faciliter la compréhension du français parlé ?", "Quelles caractéristiques de prononciation un apprenant devrait-il travailler pour communiquer clairement sans chercher à effacer son accent ?"]
+    }
+  },
+  18: {
+    en: {
+      facts: ["False friends are words in two languages that look or sound similar but have different meanings.", "For example, the English word 'actually' does not usually mean the same thing as the French 'actuellement'; checking context prevents translation errors."],
+      concepts: ["False cognate — a word that resembles a word in another language but has a different meaning or origin.", "Translation equivalence — the search for wording that communicates the same meaning and effect across languages."],
+      questions: ["Why do false friends cause misunderstandings even when two speakers recognize similar words?", "What strategies can bilingual students use to check meaning before choosing a translation?"]
+    },
+    fr: {
+      facts: ["Les faux amis sont des mots de deux langues qui se ressemblent à l'écrit ou à l'oral, mais qui ont des sens différents.", "Par exemple, l'anglais « actually » ne signifie généralement pas la même chose que le français « actuellement »; le contexte permet d'éviter les erreurs de traduction."],
+      concepts: ["Faux cognat — mot qui ressemble à un mot d'une autre langue, mais dont le sens ou l'origine diffère.", "Équivalence en traduction — recherche d'une formulation qui transmet le même sens et le même effet dans une autre langue."],
+      questions: ["Pourquoi les faux amis provoquent-ils des malentendus même lorsque deux personnes reconnaissent des mots semblables ?", "Quelles stratégies les élèves bilingues peuvent-ils utiliser pour vérifier le sens avant de choisir une traduction ?"]
+    }
+  },
+  19: {
+    en: {
+      facts: ["The Group of Seven was a circle of Canadian landscape painters whose exhibitions helped bring national attention to distinctive approaches to depicting the land.", "Their work often emphasized bold colour, simplified forms and dramatic landscapes, especially in northern and remote regions."],
+      concepts: ["Landscape painting — an artistic genre focused on natural scenery and the relationship between people and place.", "Visual national identity — the images and artistic choices through which a country is imagined and represented."],
+      questions: ["How did the Group of Seven influence the way audiences imagined the Canadian landscape?", "What perspectives or experiences might be missing when national identity is represented mainly through wilderness imagery?"]
+    },
+    fr: {
+      facts: ["Le Groupe des Sept était un cercle de peintres paysagistes canadiens dont les expositions ont contribué à faire connaître des façons particulières de représenter le territoire.", "Leurs œuvres privilégiaient souvent des couleurs franches, des formes simplifiées et des paysages spectaculaires, notamment dans les régions nordiques et éloignées."],
+      concepts: ["Peinture de paysage — genre artistique consacré aux scènes naturelles et aux relations entre les personnes et les lieux.", "Identité nationale visuelle — images et choix artistiques par lesquels un pays est imaginé et représenté."],
+      questions: ["Comment le Groupe des Sept a-t-il influencé la manière dont le public imaginait le paysage canadien ?", "Quelles perspectives ou expériences peuvent manquer lorsque l'identité nationale est surtout représentée par des images de nature sauvage ?"]
+    }
+  },
+  20: {
+    en: {
+      facts: ["Canadian cinema includes feature films, documentaries and regional film traditions produced in English, French and other languages.", "Public institutions such as the National Film Board of Canada have played a significant role in documentary production and the country's film culture."],
+      concepts: ["Documentary — a film form that represents aspects of real people, events or issues while making choices about evidence and storytelling.", "Representation — the ways media portray people, communities, places and social experiences."],
+      questions: ["How do Canadian films represent regional and linguistic diversity?", "Can a film present a national story without reinforcing stereotypes or leaving some communities out?"]
+    },
+    fr: {
+      facts: ["Le cinéma canadien comprend des longs métrages, des documentaires et des traditions régionales produits en anglais, en français et dans d'autres langues.", "Des institutions publiques comme l'Office national du film du Canada ont joué un rôle important dans la production documentaire et la culture cinématographique du pays."],
+      concepts: ["Documentaire — forme cinématographique qui représente des personnes, des événements ou des enjeux réels en faisant des choix de preuve et de narration.", "Représentation — manière dont les médias dépeignent les personnes, les communautés, les lieux et les expériences sociales."],
+      questions: ["Comment les films canadiens représentent-ils la diversité régionale et linguistique ?", "Un film peut-il raconter une histoire nationale sans renforcer les stéréotypes ni exclure certaines communautés ?"]
+    }
+  },
+  21: {
+    en: {
+      facts: ["Lacrosse has deep Indigenous roots and was played by diverse Indigenous nations long before it became organized as a modern Canadian sport.", "The modern game developed through changing rules and institutions; recognizing its origins is important to understanding its cultural history."],
+      concepts: ["Cultural appropriation — the use of elements of a culture by others in ways that may ignore their origins, meaning or rights.", "Sporting heritage — the traditions, knowledge and community practices passed on through sport."],
+      questions: ["How can lacrosse organizations recognize and respect the Indigenous origins of the game?", "How should sporting institutions balance national promotion with the histories and voices of originating communities?"]
+    },
+    fr: {
+      facts: ["La crosse possède de profondes racines autochtones et était pratiquée par différents peuples autochtones bien avant de devenir un sport canadien organisé moderne.", "Le jeu moderne s'est développé grâce à l'évolution des règles et des institutions; reconnaître ses origines est essentiel pour comprendre son histoire culturelle."],
+      concepts: ["Appropriation culturelle — utilisation d'éléments d'une culture par d'autres personnes sans toujours reconnaître leur origine, leur sens ou les droits associés.", "Patrimoine sportif — traditions, savoirs et pratiques communautaires transmis par le sport."],
+      questions: ["Comment les organismes de crosse peuvent-ils reconnaître et respecter les origines autochtones de ce sport ?", "Comment les institutions sportives peuvent-elles concilier la promotion nationale du sport avec l'histoire et la voix des communautés qui l'ont créé ?"]
+    }
+  }
+
+};
+
+
+    // ======================================
+    // TRANSLATIONS
+    // ======================================
+
+    const translations = {
+
+      en: {
+        eyebrow: "YOUR IDEAS START HERE",
+        title: "Find the perfect topic for your next speech.",
+        subtitle: "Browse our expert-curated database of topics, adapted for Canadian students.",
+        placeholder: "Search by keyword (e.g., hockey, environment...)",
+        hint: "Try searching for: hockey, technology, education, climate...",
+        database: "Explore the Topic Bank",
+        databaseSub: "Find inspiration for your next academic project.",
+        all: "All topics",
+        persuasive: "Persuasive",
+        informative: "Informative",
+        culture: "Canadian Culture",
+        history: "Canadian History",
+        languageLearning: "Language Learning",
+        artsSports: "Arts & Sports",
+        available: "topics available",
+        noResults: "No topics found",
+        noResultsSub: "Try another keyword or category.",
+        reset: "Reset filters",
+        label: "Select language / Sélectionner la langue",
+        curriculumEyebrow: "PERSONALIZE YOUR LEARNING",
+        curriculumTitle: "Canadian Curriculum Mode",
+        curriculumDescription: "Choose your education level to adapt topic cards, facts, concepts and research questions.",
+        levelLabel: "YOUR EDUCATION LEVEL",
+        levelHint: "You can change this at any time.",
+        levelHigh: "High School · Grades 9–12",
+        levelCollege: "College",
+        levelUniversity: "University",
+        levelFocusLabel: "YOUR LEARNING FOCUS",
+        levelTaskLabel: "TRY THIS NEXT",
+        levelHighFocus: "Build a clear understanding of the topic. Identify the main ideas, explain key terms in your own words and support your points with relevant examples.",
+        levelCollegeFocus: "Connect the topic to real-world situations. Compare perspectives, interpret evidence and explain how the issue affects people, institutions or communities.",
+        levelUniversityFocus: "Develop an independent, critical analysis. Evaluate competing explanations, consider limitations in the evidence and build a nuanced argument.",
+        levelHighTask: "Study tip: summarize each fact in one sentence, define each concept and use the research questions to plan a short, focused response.",
+        levelCollegeTask: "Study tip: support your claims with credible sources, compare at least two perspectives and connect evidence to practical implications.",
+        levelUniversityTask: "Study tip: consult scholarly sources, assess methodology and assumptions, and develop a defensible thesis that acknowledges counterarguments.",
+        footer: "© 2026 Maple Topic Bank. EN / FR. Made in St. Petersburg.",
+        developed: "DEVELOPED IN ST. PETERSBURG",
+        searchBadge: "SEARCH",
+        topicPrefix: "TOPIC"
+      },
+
+      fr: {
+        eyebrow: "VOS IDÉES COMMENCENT ICI",
+        title: "Trouvez le sujet idéal pour votre prochain discours.",
+        subtitle: "Explorez notre base de données de sujets sélectionnés par des experts et adaptés aux étudiants canadiens.",
+        placeholder: "Rechercher un mot-clé (ex. hockey, environnement...)",
+        hint: "Essayez : hockey, technologie, éducation, climat...",
+        database: "Explorez la banque de sujets",
+        databaseSub: "Trouvez l'inspiration pour votre prochain projet académique.",
+        all: "Tous les sujets",
+        persuasive: "Persuasif",
+        informative: "Informatif",
+        culture: "Culture canadienne",
+        history: "Histoire du Canada",
+        languageLearning: "Apprentissage des langues",
+        artsSports: "Arts et sports",
+        available: "sujets disponibles",
+        noResults: "Aucun sujet trouvé",
+        noResultsSub: "Essayez un autre mot-clé ou une autre catégorie.",
+        reset: "Réinitialiser les filtres",
+        label: "Sélectionner la langue / Select language",
+        curriculumEyebrow: "PERSONNALISEZ VOTRE APPRENTISSAGE",
+        curriculumTitle: "Mode programme canadien",
+        curriculumDescription: "Choisissez votre niveau d’études pour adapter les sujets, les faits, les concepts et les questions de recherche.",
+        levelLabel: "VOTRE NIVEAU D’ÉTUDES",
+        levelHint: "Vous pouvez modifier ce choix à tout moment.",
+        levelHigh: "Secondaire · 9e à 12e année",
+        levelCollege: "Collège",
+        levelUniversity: "Université",
+        levelFocusLabel: "VOTRE OBJECTIF D’APPRENTISSAGE",
+        levelTaskLabel: "À FAIRE ENSUITE",
+        levelHighFocus: "Construisez une bonne compréhension du sujet. Repérez les idées principales, expliquez les termes clés avec vos propres mots et appuyez vos idées avec des exemples pertinents.",
+        levelCollegeFocus: "Reliez le sujet à des situations concrètes. Comparez les perspectives, interprétez les données et expliquez les effets de la question sur les personnes, les institutions ou les communautés.",
+        levelUniversityFocus: "Élaborez une analyse critique et autonome. Évaluez différentes explications, examinez les limites des données et construisez un argument nuancé.",
+        levelHighTask: "Conseil : résumez chaque fait en une phrase, définissez chaque concept et utilisez les questions de recherche pour préparer une réponse ciblée.",
+        levelCollegeTask: "Conseil : appuyez vos affirmations sur des sources fiables, comparez au moins deux perspectives et reliez les données à leurs conséquences pratiques.",
+        levelUniversityTask: "Conseil : consultez des sources universitaires, évaluez les méthodes et les présupposés, puis développez une thèse défendable qui tient compte des contre-arguments.",
+        footer: "© 2026 Maple Topic Bank. EN / FR. Créé à Saint-Pétersbourg.",
+        developed: "DÉVELOPPÉ À SAINT-PÉTERSBOURG",
+        searchBadge: "RECHERCHER",
+        topicPrefix: "SUJET"
+      }
+
+    };
+
+
+    // ======================================
+    // APPLICATION STATE
+    // ======================================
+
+    let currentLanguage = "en";
+    let currentCategory = "All";
+    let currentSearch = "";
+    let currentLevel = "high";
+
+    const levelNames = {
+      high: { en: "High School", fr: "Secondaire" },
+      college: { en: "College", fr: "Collège" },
+      university: { en: "University", fr: "Université" }
+    };
+
+    const levelDescriptions = {
+      high: {
+        en: "Start with the essential ideas, accessible explanations and clear examples.",
+        fr: "Commencez par les idées essentielles, des explications accessibles et des exemples clairs."
+      },
+      college: {
+        en: "Connect the topic to practical contexts, evidence and different perspectives.",
+        fr: "Reliez le sujet à des contextes concrets, à des données et à différentes perspectives."
+      },
+      university: {
+        en: "Explore the topic through critical analysis, competing arguments and deeper research.",
+        fr: "Étudiez le sujet à travers l’analyse critique, les arguments divergents et une recherche approfondie."
+      }
+    };
+
+    function loadSavedLevel() {
+      try {
+        const saved = localStorage.getItem("mapleEducationLevel");
+        if (["high", "college", "university"].includes(saved)) currentLevel = saved;
+      } catch (error) {
+        currentLevel = "high";
+      }
+      const selector = document.getElementById("educationLevel");
+      if (selector) selector.value = currentLevel;
+    }
+
+    function setEducationLevel(level) {
+      if (!["high", "college", "university"].includes(level)) return;
+      currentLevel = level;
+      try { localStorage.setItem("mapleEducationLevel", level); } catch (error) {}
+      renderTopics();
+      if (currentTopicId !== null) openTopic(currentTopicId);
+    }
+
+    function updateCurriculumLabels() {
+      const t = translations[currentLanguage];
+      document.getElementById("curriculumEyebrow").textContent = t.curriculumEyebrow;
+      document.getElementById("curriculumTitle").textContent = t.curriculumTitle;
+      document.getElementById("curriculumDescription").textContent = t.curriculumDescription;
+      document.getElementById("levelLabel").textContent = t.levelLabel;
+      document.getElementById("levelHint").textContent = t.levelHint;
+
+      const selector = document.getElementById("educationLevel");
+      selector.options[0].textContent = t.levelHigh;
+      selector.options[1].textContent = t.levelCollege;
+      selector.options[2].textContent = t.levelUniversity;
+      selector.value = currentLevel;
+    }
+
+
+    function levelCardGuidance(topic) {
+      const guidance = {
+        high: {
+          en: {
+            "Canadian Culture": "Start with the people, traditions and key events. Explain why this topic matters to Canadian communities.",
+            "Canadian History": "Build a timeline of the main events, identify the people involved and explain one lasting change.",
+            "Language Learning": "Learn the key terms, practise them in a short example and notice how meaning changes with context.",
+            "Arts & Sports": "Identify the main artistic or sporting features and describe how they connect people and communities.",
+            default: "Identify the main idea, explain key terms in your own words and support your view with a clear example."
+          },
+          fr: {
+            "Canadian Culture": "Commencez par les personnes, les traditions et les événements clés. Expliquez l'importance du sujet pour les communautés canadiennes.",
+            "Canadian History": "Établissez une chronologie, identifiez les personnes concernées et expliquez un changement durable.",
+            "Language Learning": "Apprenez les termes clés, utilisez-les dans un court exemple et observez l'effet du contexte sur le sens.",
+            "Arts & Sports": "Repérez les principales caractéristiques artistiques ou sportives et décrivez leur lien avec les communautés.",
+            default: "Repérez l'idée principale, expliquez les termes clés avec vos propres mots et donnez un exemple clair."
+          }
+        },
+        college: {
+          en: {
+            "Canadian Culture": "Compare community perspectives and connect cultural practices to institutions, public policy or social change.",
+            "Canadian History": "Compare primary and secondary accounts, assess causes and consequences, and connect the event to later developments.",
+            "Language Learning": "Apply the language in realistic academic and everyday situations; compare register, audience and regional variation.",
+            "Arts & Sports": "Analyse how creative choices, rules or institutions influence access, representation and public participation.",
+            default: "Compare at least two perspectives, interpret relevant evidence and explain a practical consequence."
+          },
+          fr: {
+            "Canadian Culture": "Comparez les perspectives des communautés et reliez les pratiques culturelles aux institutions, aux politiques publiques ou aux changements sociaux.",
+            "Canadian History": "Comparez des sources primaires et secondaires, évaluez les causes et les conséquences, puis établissez des liens avec les évolutions ultérieures.",
+            "Language Learning": "Utilisez la langue dans des situations réalistes; comparez le registre, le public et les variations régionales.",
+            "Arts & Sports": "Analysez comment les choix créatifs, les règles ou les institutions influencent l'accès, la représentation et la participation.",
+            default: "Comparez au moins deux perspectives, interprétez des données pertinentes et expliquez une conséquence concrète."
+          }
+        },
+        university: {
+          en: {
+            "Canadian Culture": "Interrogate whose perspectives are represented, evaluate competing interpretations and develop a nuanced, evidence-led argument.",
+            "Canadian History": "Evaluate historiographical interpretations, source limitations and power relations; defend a thesis using corroborated evidence.",
+            "Language Learning": "Analyse linguistic variation and pragmatic meaning; justify language choices with attention to discourse, identity and context.",
+            "Arts & Sports": "Critically assess representation, cultural ownership and institutional power, using a clear analytical framework.",
+            default: "Evaluate assumptions and source limitations, address counterarguments and defend an independent thesis."
+          },
+          fr: {
+            "Canadian Culture": "Examinez les perspectives représentées, évaluez les interprétations concurrentes et développez un argument nuancé fondé sur des preuves.",
+            "Canadian History": "Évaluez les interprétations historiographiques, les limites des sources et les rapports de pouvoir; défendez une thèse à l'aide de preuves corroborées.",
+            "Language Learning": "Analysez la variation linguistique et le sens pragmatique; justifiez vos choix en tenant compte du discours, de l'identité et du contexte.",
+            "Arts & Sports": "Évaluez de manière critique la représentation, l'appropriation culturelle et le pouvoir institutionnel à l'aide d'un cadre d'analyse clair.",
+            default: "Évaluez les présupposés et les limites des sources, traitez les contre-arguments et défendez une thèse autonome."
+          }
+        }
+      };
+      return guidance[currentLevel][currentLanguage][topic.category] || guidance[currentLevel][currentLanguage].default;
+    }
+
+    function getLevelDetails(topicId) {
+      const base = detailBank[topicId][currentLanguage];
+      if (currentLevel === "high") return base;
+      const topic = topics.find(item => item.id === topicId);
+      const title = topic[currentLanguage].title;
+      const en = currentLanguage === "en";
+      if (currentLevel === "college") {
+        return {
+          facts: base.facts.map(item => item + (en
+            ? ` Applied connection: explain how this point affects people, institutions or communities in the context of "${title}".`
+            : ` Lien pratique : expliquez comment ce point touche les personnes, les institutions ou les communautés dans le contexte de « ${title} ».`)),
+          concepts: base.concepts.map(item => item + (en
+            ? " Application: use this concept to interpret a real example and compare it with another perspective."
+            : " Application : utilisez ce concept pour interpréter un exemple concret et le comparer à une autre perspective.")),
+          questions: base.questions.map(item => (en
+            ? "Use credible evidence and a Canadian example to examine: "
+            : "Utilisez des sources fiables et un exemple canadien pour examiner : ") + item)
+        };
+      }
+      return {
+        facts: base.facts.map(item => item + (en
+          ? " Critical lens: consider the source, the assumptions behind the account and what evidence may be missing."
+          : " Regard critique : examinez la source, les présupposés du récit et les éléments de preuve qui pourraient manquer.")),
+        concepts: base.concepts.map(item => item + (en
+          ? " Analytical lens: consider competing interpretations, limitations and the concept's relevance to a broader debate."
+          : " Perspective analytique : examinez les interprétations concurrentes, les limites et la pertinence du concept dans un débat plus large.")),
+        questions: base.questions.map(item => (en
+          ? "Develop a defensible thesis, evaluate counterarguments and identify methodological limitations: "
+          : "Élaborez une thèse défendable, évaluez les contre-arguments et identifiez les limites méthodologiques : ") + item)
+      };
+    }
+
+    function levelSpecificQuestion(question) {
+      if (currentLevel === "high") {
+        return currentLanguage === "en"
+          ? "Explain in your own words: " + question
+          : "Expliquez avec vos propres mots : " + question;
+      }
+      if (currentLevel === "college") {
+        return currentLanguage === "en"
+          ? "Use evidence and a real-world example to examine: " + question
+          : "Utilisez des données et un exemple concret pour examiner : " + question;
+      }
+      return currentLanguage === "en"
+        ? "Critically evaluate the assumptions, evidence and counterarguments related to: " + question
+        : "Évaluez de manière critique les présupposés, les données et les contre-arguments liés à la question : " + question;
+    }
+
+
+    // ======================================
+    // LANGUAGE SWITCHER
+    // ======================================
+
+    function setLanguage(lang) {
+
+      currentLanguage = lang;
+
+      const t = translations[lang];
+
+      document.documentElement.lang = lang;
+
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+      document.getElementById("lang-fr").classList.toggle("active", lang === "fr");
+
+      document.getElementById("eyebrow").textContent = t.eyebrow;
+      document.getElementById("heroTitle").textContent = t.title;
+      document.getElementById("heroSubtitle").textContent = t.subtitle;
+
+      document.getElementById("searchInput").placeholder = t.placeholder;
+      document.getElementById("searchHint").textContent = t.hint;
+
+      document.getElementById("databaseTitle").textContent = t.database;
+      document.getElementById("databaseSubtitle").textContent = t.databaseSub;
+
+      document.getElementById("languageLabel").textContent = t.label;
+      updateCurriculumLabels();
+
+      document.getElementById("emptyTitle").textContent = t.noResults;
+      document.getElementById("emptySubtitle").textContent = t.noResultsSub;
+      document.getElementById("resetButton").textContent = t.reset;
+
+      document.getElementById("footerText").textContent = t.footer;
+
+      updateFilterLabels();
+
+      renderTopics();
+if (currentTopicId !== null) {
+  openTopic(currentTopicId);
+}
+    }
+
+
+    // ======================================
+    // CATEGORY FILTERS
+    // ======================================
+
+    function updateFilterLabels() {
+
+      const t = translations[currentLanguage];
+
+      const labels = {
+        "All": t.all,
+        "Persuasive": t.persuasive,
+        "Informative": t.informative,
+        "Canadian Culture": t.culture,
+        "Canadian History": t.history,
+        "Language Learning": t.languageLearning,
+        "Arts & Sports": t.artsSports
+      };
+
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.textContent = labels[button.dataset.category];
+      });
+
+    }
+
+
+    document.querySelectorAll(".filter-btn").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        currentCategory = button.dataset.category;
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        renderTopics();
+
+      });
+
+    });
+
+
+    // ======================================
+    // SEARCH
+    // ======================================
+
+    document.getElementById("searchInput").addEventListener("input", (event) => {
+
+      currentSearch = event.target.value.toLowerCase().trim();
+
+      renderTopics();
+
+    });
+
+
+    // ======================================
+    // RENDER TOPICS
+    // ======================================
+
+    function renderTopics() {
+
+      const grid = document.getElementById("topicsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCount = document.getElementById("resultsCount");
+
+      const t = translations[currentLanguage];
+
+      grid.innerHTML = "";
+
+      const filteredTopics = topics.filter(topic => {
+
+        const matchesCategory =
+          currentCategory === "All" ||
+          topic.category === currentCategory;
+
+        const localized = topic[currentLanguage];
+
+        const searchableText = [
+          localized.title,
+          localized.description,
+          localized.keywords,
+          topic.en.title,
+          topic.fr.title,
+          topic.category
+        ].join(" ").toLowerCase();
+
+        const matchesSearch =
+          searchableText.includes(currentSearch);
+
+        return matchesCategory && matchesSearch;
+
+      });
+
+
+      resultsCount.textContent =
+        filteredTopics.length + " " + t.available;
+
+      if (filteredTopics.length === 0) {
+
+        emptyState.classList.remove("hidden");
+        return;
+
+      }
+
+      emptyState.classList.add("hidden");
+
+
+      filteredTopics.forEach((topic, index) => {
+
+        const localized = topic[currentLanguage];
+
+        const categoryLabels = {
+          "Persuasive": currentLanguage === "en" ? "Persuasive" : "Persuasif",
+          "Informative": currentLanguage === "en" ? "Informative" : "Informatif",
+          "Canadian Culture": currentLanguage === "en" ? "Canadian Culture" : "Culture canadienne",
+          "Canadian History": currentLanguage === "en" ? "Canadian History" : "Histoire du Canada",
+          "Language Learning": currentLanguage === "en" ? "Language Learning" : "Apprentissage des langues",
+          "Arts & Sports": currentLanguage === "en" ? "Arts & Sports" : "Arts et sports"
+        };
+
+        const categoryColors = {
+          "Persuasive": "bg-red-50 text-red-600",
+          "Informative": "bg-blue-50 text-blue-700",
+          "Canadian Culture": "bg-green-50 text-green-700",
+          "Canadian History": "bg-amber-50 text-amber-700",
+          "Language Learning": "bg-purple-50 text-purple-700",
+          "Arts & Sports": "bg-orange-50 text-orange-700"
+        };
+
+        const card = document.createElement("article");
+
+        card.className =
+          "topic-card bg-white border border-gray-100 rounded-2xl p-7 flex flex-col min-h-[245px]";
+
+        card.style.animationDelay = `${index * 40}ms`;
+
+        const category = document.createElement("span");
+        category.className =
+          `inline-flex self-start rounded-full px-3 py-1 text-xs font-bold ${categoryColors[topic.category]}`;
+        category.textContent = categoryLabels[topic.category];
+
+        const title = document.createElement("h3");
+        title.className =
+          "serif text-xl font-semibold leading-snug mt-5 mb-3";
+        title.textContent = localized.title;
+
+        const description = document.createElement("p");
+        description.className =
+          "text-sm text-gray-500 leading-relaxed flex-grow";
+        description.textContent = localized.description + " " + levelCardGuidance(topic);
+
+        const footer = document.createElement("div");
+        footer.className =
+          "border-t border-gray-100 mt-6 pt-4 flex justify-between items-center";
+
+        const topicNumber = document.createElement("span");
+        topicNumber.className =
+          "text-xs text-gray-400 font-semibold tracking-wider";
+        topicNumber.textContent =
+          `${translations[currentLanguage].topicPrefix} ${String(topic.id).padStart(2, "0")}`;
+
+        const arrow = document.createElement("span");
+        arrow.className = "text-maple-red text-xl";
+        arrow.textContent = "↗";
+
+        footer.append(topicNumber, arrow);
+        const levelTag = document.createElement("span");
+        levelTag.className = "text-xs font-semibold text-maple-red mt-4";
+        levelTag.textContent = levelNames[currentLevel][currentLanguage] + " · " +
+          (currentLanguage === "en" ? "Learning level" : "Niveau d’apprentissage");
+
+        card.append(category, title, description, levelTag, footer);
+
+       
+card.style.cursor = "pointer";
+
+card.addEventListener("click", () => {
+  openTopic(topic.id);
+});
+
+grid.appendChild(card);
+
+
+      });
+
+    }
+
+
+
+let currentTopicId = null;
+
+function openTopic(id) {
+
+  currentTopicId = id;
+
+  const topic = topics.find(item => item.id === id);
+  const details = getLevelDetails(id);
+  const localized = topic[currentLanguage];
+
+  const isFrench = currentLanguage === "fr";
+
+  document.getElementById("modalTitle").textContent =
+    localized.title;
+
+  document.getElementById("modalDescription").textContent =
+    localized.description;
+
+  const categoryNames = {
+    "Persuasive": currentLanguage === "en" ? "Persuasive" : "Persuasif",
+    "Informative": currentLanguage === "en" ? "Informative" : "Informatif",
+    "Canadian Culture": currentLanguage === "en" ? "Canadian Culture" : "Culture canadienne",
+    "Canadian History": currentLanguage === "en" ? "Canadian History" : "Histoire du Canada",
+    "Language Learning": currentLanguage === "en" ? "Language Learning" : "Apprentissage des langues",
+    "Arts & Sports": currentLanguage === "en" ? "Arts & Sports" : "Arts et sports"
+  };
+  document.getElementById("modalCategory").textContent =
+    categoryNames[topic.category] + " · " + levelNames[currentLevel][currentLanguage];
+
+  document.getElementById("factsHeading").textContent =
+    isFrench ? "Faits essentiels" : "Key Facts";
+
+  document.getElementById("conceptsHeading").textContent =
+    isFrench ? "Concepts clés" : "Key Concepts";
+
+  document.getElementById("questionsHeading").textContent =
+    isFrench ? "Questions de recherche" : "Research Questions";
+
+  document.getElementById("modalCloseButton").textContent =
+    isFrench ? "Retour aux sujets" : "Back to topics";
+
+  function populateList(elementId, items, number) {
+
+    const container = document.getElementById(elementId);
+    container.innerHTML = "";
+
+    items.forEach((item, index) => {
+
+      const card = document.createElement("div");
+
+      card.className =
+        "bg-gray-50 rounded-xl p-4 flex gap-4 items-start";
+
+      const badge = document.createElement("span");
+
+      badge.className =
+        "text-maple-red font-bold text-sm";
+
+      badge.textContent =
+        String(index + 1).padStart(2, "0");
+
+      const text = document.createElement("p");
+
+      text.className =
+        "text-sm text-gray-600 leading-relaxed";
+
+      text.textContent = item;
+
+      card.append(badge, text);
+      container.appendChild(card);
+
+    });
+  }
+
+  populateList("modalFacts", details.facts);
+  populateList("modalConcepts", details.concepts);
+  populateList("modalQuestions", details.questions);
+
+  const modal = document.getElementById("topicModal");
+
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+}
+
+function closeTopic() {
+
+  document.getElementById("topicModal")
+    .classList.add("hidden");
+
+  document.body.style.overflow = "";
+
+  currentTopicId = null;
+
+}
+
+// Close when clicking outside the window
+document.getElementById("topicModal")
+  .addEventListener("click", function(event) {
+
+    if (event.target === this) {
+      closeTopic();
+    }
+
+  });
+
+// Close with Escape key
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeTopic();
+  }
+
+});
+
+    // ======================================
+    // RESET FILTERS
+    // ======================================
+
+    function resetFilters() {
+
+      currentCategory = "All";
+      currentSearch = "";
+
+      document.getElementById("searchInput").value = "";
+
+      document.querySelectorAll(".filter-btn").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.category === "All"
+        );
+      });
+
+      renderTopics();
+
+    }
+
+
+    // ======================================
+    // INITIALIZATION
+    // ======================================
+
+    loadSavedLevel();
+    document.getElementById("educationLevel").addEventListener("change", event => {
+      setEducationLevel(event.target.value);
+    });
+    updateFilterLabels();
+    updateCurriculumLabels();
+    renderTopics();
+
+  </script>
+
+</body>
+</html>
